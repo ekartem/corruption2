@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Опис моделі «Патронажна темна мережа» простою мовою: чому недостатньо просто усунути корумпованих посадовців. З аудіоозвученням.">
+<title>Чому недостатньо просто усунути корумпованих посадовців: невелике суспільство та його правила</title>
+<style>
+:root {
+color-scheme: light;
+--canvas: #e8eff3;
+--paper: #fffdfa;
+--ink: #263641;
+--muted: #667784;
+--accent: #2f7180;
+--accent-dark: #1f4d59;
+--accent-soft: #dcecef;
+--line: #c7d6dc;
+--link: #9a4f38;
+--focus: #b85e43;
+--shadow: 0 18px 48px rgba(32, 72, 84, 0.12);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--canvas); }
+body {
+margin: 0;
+color: var(--ink);
+background:
+radial-gradient(circle at 12% 7%, rgba(255, 255, 255, 0.92), transparent 29rem),
+radial-gradient(circle at 88% 24%, rgba(174, 207, 215, 0.26), transparent 27rem),
+var(--canvas);
+font-family: Aptos, Calibri, "Segoe UI", Arial, sans-serif;
+font-size: 17px;
+line-height: 1.6;
+}
+.site-bar {
+width: min(1080px, calc(100% - 32px));
+margin: 20px auto 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+color: var(--muted);
+font-size: 0.82rem;
+}
+.site-bar > a {
+flex: none;
+color: var(--accent-dark);
+font-weight: 700;
+white-space: nowrap;
+text-decoration: none;
+}
+.site-bar > a:hover { color: var(--link); }
+.site-bar > a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-label { flex: 1 1 auto; text-align: center; letter-spacing: 0.04em; }
+.lang-switch {
+display: inline-flex;
+flex: none;
+gap: 3px;
+padding: 3px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 999px;
+box-shadow: 0 2px 6px rgba(32, 72, 84, 0.08);
+}
+.lang-opt {
+display: inline-flex;
+min-width: 58px;
+min-height: 30px;
+align-items: center;
+justify-content: center;
+padding: 0 13px;
+color: var(--accent-dark);
+background: transparent;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+line-height: 1.1;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 150ms ease, color 150ms ease;
+}
+.lang-opt:hover { color: var(--accent-dark); background: var(--accent-soft); }
+.lang-opt[aria-current] { color: #ffffff; background: var(--accent); box-shadow: 0 1px 3px rgba(31,77,89,.35); }
+.lang-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main.document {
+width: min(1080px, calc(100% - 32px));
+margin: 16px auto 34px;
+padding: 64px 76px 80px;
+background: var(--paper);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+margin: 0 0 18px;
+color: var(--accent-dark);
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(2rem, 4vw, 2.75rem);
+font-weight: 500;
+line-height: 1.12;
+letter-spacing: -0.025em;
+}
+.doc-byline {
+display: grid;
+gap: 2px;
+margin: 0 0 32px;
+padding: 0 0 16px;
+color: var(--muted);
+border-bottom: 1px solid var(--line);
+font-size: 0.85rem;
+line-height: 1.45;
+}
+.doc-byline .byline-name { color: var(--ink); font-size: 0.95rem; font-weight: 700; }
+.doc-byline .byline-copy { margin-top: 4px; font-size: 0.78rem; }
+.doc-byline a { color: var(--link); }
+h2 {
+margin: 46px 0 15px;
+padding-top: 10px;
+color: var(--accent-dark);
+font-size: 1.46rem;
+line-height: 1.25;
+border-top: 1px solid var(--line);
+}
+h3 {
+margin: 30px 0 10px;
+color: #355e68;
+font-size: 1.13rem;
+line-height: 1.3;
+}
+p { margin: 0 0 0.92em; }
+ul, ol { margin: 0.4em 0 1.05em; padding-left: 1.55em; }
+li { margin: 0.3em 0; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+.model-link { font-weight: 700; }
+.model-link::after { content: "\00a0\25b8"; font-size: 0.86em; }
+strong { color: #213f48; }
+code {
+padding: 0.1em 0.34em;
+color: #245662;
+background: #e8f0f2;
+border-radius: 4px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+font-size: 0.84em;
+}
+.narration {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 11px;
+margin: 0 0 34px;
+padding: 12px 15px;
+background: var(--accent-soft);
+border: 1px solid var(--line);
+border-radius: 12px;
+}
+.narration-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+min-height: 40px;
+padding: 0 18px 0 15px;
+color: #ffffff;
+background: var(--accent);
+border: 1px solid var(--accent);
+border-radius: 999px;
+font-family: inherit;
+font-size: 0.84rem;
+font-weight: 800;
+line-height: 1.2;
+cursor: pointer;
+transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.narration-btn:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(31, 77, 89, 0.18); }
+.narration-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.narration-btn svg { flex: none; width: 14px; height: 14px; fill: currentColor; }
+.narration-btn .icon-pause { display: none; }
+.narration-btn.is-playing .icon-play { display: none; }
+.narration-btn.is-playing .icon-pause { display: inline; }
+.narration-btn--compact { min-height: 35px; padding: 0 15px 0 12px; font-size: 0.78rem; }
+.narration audio { display: none; }
+.narration-note a { color: var(--link); }
+.narration-seek {
+flex: 1 1 150px;
+min-width: 110px;
+height: 6px;
+margin: 0;
+accent-color: var(--accent);
+cursor: pointer;
+}
+.narration-time {
+flex: none;
+color: var(--accent-dark);
+font-size: 0.78rem;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+}
+.narration-note { flex: 1 1 100%; margin: 0; color: var(--muted); font-size: 0.76rem; line-height: 1.4; }
+figure {
+margin: 32px auto 26px;
+padding: 15px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 11px;
+break-inside: avoid;
+overflow-x: auto;
+}
+figure img,
+figure svg,
+img.diagram {
+display: block;
+width: 100%;
+min-width: 660px;
+height: auto;
+margin: 0 auto;
+}
+figcaption {
+margin-top: 13px;
+color: var(--muted);
+font-size: 0.88rem;
+line-height: 1.45;
+}
+figcaption b, figcaption strong { color: var(--ink); font-weight: 700; }
+.table-wrap { width: 100%; margin: 12px 0 30px; overflow-x: auto; }
+table {
+width: 100%;
+margin: 12px 0 30px;
+border-collapse: collapse;
+font-size: 0.9rem;
+line-height: 1.42;
+}
+thead { background: var(--accent-soft); }
+th, td {
+padding: 10px 11px;
+vertical-align: top;
+text-align: left;
+border: 1px solid var(--line);
+}
+th { color: var(--accent-dark); font-weight: 700; }
+tbody tr:nth-child(even) { background: #f8fbfb; }
+.page-footer {
+width: min(1080px, calc(100% - 32px));
+margin: 0 auto 30px;
+color: var(--muted);
+text-align: center;
+font-size: 0.78rem;
+line-height: 1.5;
+}
+@media (max-width: 760px) {
+body { font-size: 16px; }
+.site-bar { margin-top: 14px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.site-label { display: none; }
+main.document { width: 100%; margin: 12px 0 0; padding: 36px 20px 56px; border-inline: 0; border-radius: 0; }
+figure { margin-inline: -8px; padding: 9px; }
+.narration { margin-inline: 0; }
+.narration-btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.narration-btn, .lang-opt { transition: none; }
+.narration-btn:hover { transform: none; }
+}
+@media print {
+@page { size: A4; margin: 18mm 17mm 20mm; }
+html, body { background: #ffffff; }
+body { color: #000000; font-size: 10.5pt; line-height: 1.42; }
+.site-bar, .page-footer, .narration { display: none; }
+main.document { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+h1 { color: #000000; font-size: 22pt; }
+.doc-byline { padding: 0; color: #333333; background: transparent; border: 0; }
+h2 { margin-top: 24pt; color: #000000; font-size: 14pt; break-after: avoid; }
+h3 { color: #000000; break-after: avoid; }
+figure { padding: 0; border: 0; overflow: visible; }
+figure img, figure svg, img.diagram { min-width: 0; }
+table { font-size: 8.5pt; break-inside: auto; }
+tr, figure, figcaption { break-inside: avoid; }
+thead { display: table-header-group; }
+a { color: inherit; text-decoration: none; }
+.model-link::after { content: ""; }
+}
+</style>
+</head>
+<body>
+  <nav class="site-bar" aria-label="Навігація документа">
+    <a href="index.html">← Огляд</a>
+    <span class="site-label">Версія простою мовою · Патронажна темна мережа</span>
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="darknet_simple_en.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="darknet_simple_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <main class="document">
+<h1>Чому недостатньо просто усунути корумпованих посадовців: невелике суспільство та його правила</h1>
+<p class="doc-byline">
+<span class="byline-name">Артем Сердюк</span>
+<span class="byline-affil">Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
+<span class="byline-copy">Серпень 2026 року · © 2026 Артем Сердюк. Усі права застережено.</span>
+</p>
+<div class="narration">
+<button class="narration-btn" type="button" aria-pressed="false" data-label-play="Слухати цю сторінку" data-label-pause="Зупинити озвучення"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path class="icon-play" d="M2.6 1 12 7l-9.4 6z"/><path class="icon-pause" d="M2.6 1.3h3.1v11.4H2.6zm5.7 0h3.1v11.4H8.3z"/></svg><span class="narration-btn-label">Слухати цю сторінку</span></button>
+<input class="narration-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиція озвучення">
+<span class="narration-time">0:00 / –:––</span>
+<audio class="narration-audio" preload="metadata" src="darknet_ua.mp3"></audio>
+<p class="narration-note">Аудіоозвучення цієї сторінки. <noscript><a href="darknet_ua.mp3">Відкрити файл MP3</a></noscript></p>
+</div>
+<p>У країнах, які борються з корупцією, часто повторюється та сама картина. Розслідування закінчується арештом групи посадовців. За рік кошти з того самого бюджету знову розкрадають. Частина посадовців — нові люди, інших підвищили зсередини. Люди змінилися, а сама структура встояла.</p>
+<p>Це дослідження запитує, чому так відбувається. Щоб знайти відповідь, ми створили невелике штучне суспільство з чіткими правилами. Потім спробували зруйнувати його корупційну мережу кількома способами й перевірили, що працює та за яких умов.</p>
+<p>Суспільство закрите: ніхто не з’являється й не зникає. У ньому є звичайні громадяни, посадовці, які розпоряджаються бюджетними коштами, і громадські наглядачі — активісти та журналісти, які перевіряють дії посадовців. Усунуті посадовці не зникають із системи. Вони переходять у резерв і згодом можуть знову отримати роботу. Це ключове правило: окремих людей завжди можна замінити.</p>
+<p>Посадовці утворюють дві ланки. На нижній ланці вони безпосередньо працюють із коштами й виводять їх, тому саме їх можуть викрити. Над ними стоїть кілька патронів. Патрон сам не торкається грошей. Він отримує частку від посадовців нижчого рівня, захищає їх і лишається поза межами звичайних перевірок, бо нічого не підписує. Щоб дістатися до патрона, потрібна окрема цілеспрямована кампанія. У моделі є також сценарій, де патрони цілком недоторканні — як це нерідко буває на практиці.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 740">
+  <defs>
+    <style type="text/css">
+      .n-title    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-sub      { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-title-lt { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .n-sub-lt   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .elabel     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .leg        { font: 15px 'Times New Roman', Times, serif; text-anchor: start; fill: #000; }
+      .lbg        { fill: #FFF; fill-opacity: 0.92; stroke: none; }
+      .money { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .civil { fill: url(#stripes); stroke: #555; stroke-width: 2; }
+      .env   { fill: #666; stroke: #FFF; stroke-width: 2; }
+      .campaign { fill: #FFF; stroke: #000; stroke-width: 3; stroke-dasharray: 10,6; }
+      .arrow   { stroke: #000; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-d { stroke: #000; stroke-width: 2; fill: none; stroke-dasharray: 8,6; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000" /></marker>
+    <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E8E8E8" /><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="3" /></pattern>
+  </defs>
+  <rect width="1060" height="740" fill="#FFF" />
+
+  <g id="edges">
+    <path class="arrow" d="M 200,120 L 415,196" />
+    <rect class="lbg" x="205" y="128" width="200" height="48" />
+    <text class="elabel" x="305" y="146">примус:</text>
+    <text class="elabel" x="305" y="168">спіймати й усунути</text>
+    <path class="arrow" d="M 880,350 L 655,240" />
+    <rect class="lbg" x="695" y="262" width="140" height="48" />
+    <text class="elabel" x="765" y="280">моніторинг →</text>
+    <text class="elabel" x="765" y="302">розкриття</text>
+    <path class="arrow" d="M 545,250 L 590,540" />
+    <rect class="lbg" x="470" y="372" width="172" height="48" />
+    <text class="elabel" x="556" y="390">розкриття:</text>
+    <text class="elabel" x="556" y="412">що бачить громадськість</text>
+    <path class="arrow" d="M 300,330 L 448,252" />
+    <rect class="lbg" x="286" y="266" width="212" height="27" />
+    <text class="elabel" x="392" y="285">захоплення ресурсів, зміщення</text>
+    <path class="arrow" d="M 185,392 L 185,510" />
+    <rect class="lbg" x="196" y="428" width="86" height="27" />
+    <text class="elabel" x="239" y="447">відкати</text>
+    <path class="arrow" d="M 165,510 L 165,392" />
+    <rect class="lbg" x="72" y="428" width="82" height="27" />
+    <text class="elabel" x="113" y="447">захист</text>
+    <path class="arrow" d="M 690,565 L 930,414" />
+    <rect class="lbg" x="762" y="470" width="78" height="27" />
+    <text class="elabel" x="801" y="489">участь</text>
+    <path class="arrow-d" d="M 560,540 L 165,124" />
+    <rect class="lbg" x="188" y="206" width="166" height="48" />
+    <text class="elabel" x="271" y="224">довіра фінансує</text>
+    <text class="elabel" x="271" y="246">й легітимує аудит</text>
+    <path class="arrow" d="M 860,612 L 640,648 L 300,392" marker-start="url(#arrowhead)" />
+    <rect class="lbg" x="662" y="614" width="176" height="27" />
+    <text class="elabel" x="750" y="633">залучення / повернення</text>
+    <path class="arrow" d="M 658,100 L 390,160 L 322,330" />
+    <rect class="lbg" x="396" y="120" width="240" height="27" />
+    <text class="elabel" x="516" y="139">вилучає за позицією в мережі</text>
+  </g>
+
+  <g id="nodes">
+    <g><rect class="env" x="80" y="56" width="240" height="64" rx="6" />
+      <text class="n-title-lt" x="200" y="84">Державний аудит</text>
+      <text class="n-sub-lt" x="200" y="106">змінний набір вузлів</text></g>
+    <g><rect class="campaign" x="635" y="40" width="360" height="70" rx="6" />
+      <text class="n-title" x="815" y="70">Кампанія руйнування</text>
+      <text class="n-sub" x="815" y="94">«ватажок» / «посередник» / випадково / «клієнти»</text></g>
+    <g><rect class="env" x="415" y="186" width="240" height="64" rx="6" />
+      <text class="n-title-lt" x="535" y="214">Ресурсні вузли</text>
+      <text class="n-sub-lt" x="535" y="236">кошти; два канали</text></g>
+    <g><rect class="money" x="60" y="328" width="260" height="64" rx="6" />
+      <text class="n-title" x="190" y="356">Посадовці (клієнти)</text>
+      <text class="n-sub" x="190" y="378">захоплюють; їх можна викрити</text></g>
+    <g><rect class="money" x="65" y="510" width="250" height="64" rx="6" />
+      <text class="n-title" x="190" y="538">Патрони</text>
+      <text class="n-sub" x="190" y="560">хаби; їх не ловлять на гарячому</text></g>
+    <g><rect class="civil" x="880" y="350" width="160" height="64" rx="6" />
+      <text class="n-title" x="960" y="378">Наглядачі</text>
+      <text class="n-sub" x="960" y="400">реагують на недовіру</text></g>
+    <g><rect class="civil" x="480" y="540" width="260" height="64" rx="6" />
+      <text class="n-title" x="610" y="568">Громадяни</text>
+      <text class="n-sub" x="610" y="590">інституційна довіра</text></g>
+    <g><rect class="money" x="855" y="580" width="180" height="64" rx="6" />
+      <text class="n-title" x="945" y="608">Резерв</text>
+      <text class="n-sub" x="945" y="630">закрита популяція</text></g>
+  </g>
+
+  <g id="legend">
+    <rect class="money" x="30" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="64" y="674">корупційна мережа</text>
+    <rect class="civil" x="225" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="259" y="674">громадський нагляд</text>
+    <rect class="env" x="430" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="464" y="674">середовище</text>
+    <rect class="campaign" x="585" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="619" y="674">досліджуване втручання</text>
+    <text class="leg" x="30" y="706">закрите суспільство: загальна чисельність громадян, посадовців і наглядачів стала (активні + резерв); обмін відбувається через зв’язки співучасті</text>
+    <text class="leg" x="30" y="728">зв’язки співучасті між посадовцями не показано для читабельності; безпекова позиція визначає, які з них можна використовувати</text>
+  </g>
+</svg>
+<figcaption><b>Рисунок 1.</b> Суспільство загалом. Громадяни фінансують аудит і повідомляють йому; наглядачі викривають; державний аудит виявляє та усуває. Посадовці двох ланок виводять кошти, а усунуті повертаються до резерву.</figcaption></figure>
+<p>Посадовців пов’язують стосунки довіри. Для виведення бюджетних коштів не залучають випадкову людину. Потрібен хтось знайомий, від кого очікують мовчання. Корупційна оборудка можлива лише тоді, коли двоє посадовців достатньо довіряють одне одному. Саме тому схема є мережею, а не просто сукупністю корумпованих людей.</p>
+<p>Сама посада не дає новачкові автоматичного входу до цієї мережі. Новий посадовець приходить без довірчих зв’язків і поступово вибудовує їх, працюючи поруч із тими, хто вже бере участь у схемі. Звідси випливає важливий наслідок. Якщо всіх працівників установи звільнити й замінити, штат можна укомплектувати заново, але мережа сама собою не відновиться. Для її відновлення потрібен хтось, хто збереже або відновить старі зв’язки.</p>
+<p>Найхарактерніший механізм — спільний для всієї мережі рівень обережності. Арешти роблять мережу обачнішою. Посадовці уникають установ, за якими стежать, ретельніше добирають партнерів і вимагають вищого рівня довіри перед кожною оборудкою. Безкарні оборудки діють навпаки. Кожна з них сигналізує, що середовище дозволяє діяти безкарно, тому рівень обережності знижується. Його ніхто не задає ззовні: мережа вчиться на власному досвіді.</p>
+<p>Обережність захищає мережу, але має й внутрішню ціну. Якщо її стає забагато, оборудки припиняються. Без них не виникає нової довіри, наявні зв’язки слабшають, і мережа може розсипатися без жодного нового арешту. Так виникає поріг. Одна потужна кампанія може виштовхнути мережу за цю межу — у стан, з якого вона вже не відновиться. Та сама кількість арештів, розтягнута в часі, може не дати такого ефекту.</p>
+<p>Як і в супутньому дослідженні, виявлення корупції та покарання за неї — окремі спроможності. Громадські наглядачі можуть зробити мережу видимою, але усувати посадовців може лише державний аудит. Тут наш підхід відрізняється від значної частини досліджень злочинних мереж: аудит не є зовнішньою силою з незмінними можливостями. Його фінансують із державного бюджету, про справи він дізнається з повідомлень громадян, а його спроможність залежить від суспільної довіри. У суспільстві з високою довірою аудит бачить більше й діє швидше. Там, де довіра зруйнована, він бачить менше й діє повільніше. Тому та сама кампанія може мати зовсім різні наслідки в суспільствах із високою та низькою довірою. Корупційна мережа й протидія їй належать до однієї суспільної системи.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470">
+  <defs>
+    <style type="text/css">
+      .n-title    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-sub      { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-title-lt { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .n-sub-lt   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .elabel     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .leg        { font: 15px 'Times New Roman', Times, serif; text-anchor: start; fill: #000; }
+      .lbg        { fill: #FFF; fill-opacity: 0.92; stroke: none; }
+      .money { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .civil { fill: url(#stripes); stroke: #555; stroke-width: 2; }
+      .env   { fill: #666; stroke: #FFF; stroke-width: 2; }
+      .arrow   { stroke: #000; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-d { stroke: #000; stroke-width: 2; fill: none; stroke-dasharray: 8,6; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000" /></marker>
+    <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E8E8E8" /><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="3" /></pattern>
+  </defs>
+  <rect width="880" height="470" fill="#FFF" />
+
+  <g id="edges">
+    <!-- watchdogs -> disclosure -->
+    <path class="arrow" d="M 190,124 L 355,190" />
+    <!-- audit -> disclosure -->
+    <path class="arrow" d="M 690,124 L 525,190" />
+    <!-- audit -> enforcement (alone) -->
+    <path class="arrow" d="M 725,132 L 665,266" />
+    <!-- disclosure -> trust -->
+    <path class="arrow" d="M 350,254 L 235,330" />
+    <rect class="lbg" x="228" y="270" width="150" height="27" />
+    <text class="elabel" x="300" y="289">що бачить громадськість</text>
+    <!-- enforcement -> risk -->
+    <path class="arrow" d="M 645,298 L 600,338" />
+    <rect class="lbg" x="486" y="296" width="188" height="27" />
+    <text class="elabel" x="580" y="315">ризик для посадовців</text>
+    <!-- patrons dashed: feel disclosure, not enforcement -->
+    <path class="arrow-d" d="M 430,254 L 430,338" />
+    
+  </g>
+
+  <g id="nodes">
+    <g><rect class="civil" x="40" y="60" width="300" height="64" rx="6" />
+      <text class="n-title" x="190" y="88">Громадські наглядачі</text>
+      <text class="n-sub" x="190" y="110">викривають, але не арештовують</text></g>
+    <g><rect class="env" x="560" y="60" width="260" height="64" rx="6" />
+      <text class="n-title-lt" x="690" y="88">Державний аудит</text>
+      <text class="n-sub-lt" x="690" y="110">викриває й арештовує</text></g>
+    <g><rect class="money" x="340" y="190" width="185" height="64" rx="6" />
+      <text class="n-title" x="432" y="218">Розкриття</text>
+      <text class="n-sub" x="432" y="240">канал 1: видимість</text></g>
+    <g><rect class="env" x="555" y="234" width="200" height="64" rx="6" />
+      <text class="n-title-lt" x="655" y="262">Примус</text>
+      <text class="n-sub-lt" x="655" y="284">канал 2: усунення</text></g>
+    <g><rect class="civil" x="60" y="330" width="290" height="64" rx="6" />
+      <text class="n-title" x="205" y="358">Суспільна довіра</text>
+      <text class="n-sub" x="205" y="380">падає, коли корупції видно більше</text></g>
+    <g><rect class="money" x="430" y="338" width="300" height="64" rx="6" />
+      <text class="n-title" x="580" y="366">Оцінка ризику посадовцями</text>
+      <text class="n-sub" x="580" y="388">на патронів впливає лише канал 1</text></g>
+  </g>
+
+  <g id="legend">
+    <text class="leg" x="40" y="430">канали можуть змінюватися незалежно: реформа прозорості посилює розкриття, але не примус —</text>
+    <text class="leg" x="40" y="452">суспільство бачить більше, але покарань не більшає; довіра падає, а захоплення ресурсів триває</text>
+  </g>
+</svg>
+<figcaption><b>Рисунок 2.</b> Два окремі канали. Наглядачі та аудит визначають, що бачить суспільство; ризик для посадовців створює лише аудит, а патрони відчувають тільки перший канал.</figcaption></figure>
+<p>Кампанія усуває певну частку посадовців — одразу або кількома хвилями. Цілі обирають за однією з чотирьох стратегій. Перша спрямована проти найбільш пов’язаних посадовців, зазвичай патронів. У правоохоронній практиці це називають стратегією «удару по ватажку». Друга усуває посередників, які з’єднують різні осередки. Третя обирає посадовців навмання. Четверта усуває лише нижню ланку й не чіпає патронів — так відбувається, коли вони фактично недоторканні.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520">
+  <defs>
+    <style type="text/css">
+      .title   { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .detail  { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .leg     { font: 15px 'Times New Roman', Times, serif; text-anchor: start; fill: #000; }
+      .tie     { stroke: #999; stroke-width: 2; fill: none; }
+      .patron  { fill: #666; stroke: #FFF; stroke-width: 2; }
+      .client  { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .ring-k  { fill: none; stroke: #000; stroke-width: 2.5; stroke-dasharray: 5,4; }
+      .ring-b  { fill: none; stroke: #000; stroke-width: 2.5; }
+      .divider { stroke: #CCC; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="860" height="520" fill="#FFF" />
+
+  <!-- ======================================================== -->
+  <!-- ПАНЕЛЬ 1 — ВАТАЖОК (найвищий ступінь = ярус патронів)     -->
+  <!-- ======================================================== -->
+  <g id="panel-kingpin" transform="translate(10,40)">
+    <path class="tie" d="M 100,60 L 45,140" /><path class="tie" d="M 100,60 L 100,140" />
+    <path class="tie" d="M 100,60 L 155,140" /><path class="tie" d="M 100,60 L 100,215" />
+    <path class="tie" d="M 45,140 L 100,215" /><path class="tie" d="M 155,140 L 100,215" />
+    <circle class="ring-k" cx="100" cy="60" r="26" />
+    <circle class="patron" cx="100" cy="60" r="17" />
+    <circle class="client" cx="45"  cy="140" r="15" />
+    <circle class="client" cx="100" cy="140" r="15" />
+    <circle class="client" cx="155" cy="140" r="15" />
+    <circle class="client" cx="100" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Ватажок</text>
+    <text class="detail" x="100" y="294">найвищий ступінь</text>
+  </g>
+  <line class="divider" x1="220" y1="40" x2="220" y2="330" />
+
+  <!-- ======================================================== -->
+  <!-- ПАНЕЛЬ 2 — ПОСЕРЕДНИК (центральність за посередництвом)    -->
+  <!-- ======================================================== -->
+  <g id="panel-broker" transform="translate(230,40)">
+    <path class="tie" d="M 55,70 L 40,130" /><path class="tie" d="M 55,70 L 90,120" />
+    <path class="tie" d="M 40,130 L 90,120" />
+    <path class="tie" d="M 90,120 L 100,190" />
+    <path class="tie" d="M 100,190 L 150,150" /><path class="tie" d="M 100,190 L 150,215" />
+    <path class="tie" d="M 150,150 L 150,215" />
+    <circle class="ring-b" cx="100" cy="190" r="26" />
+    <circle class="patron" cx="55"  cy="70"  r="17" />
+    <circle class="client" cx="40"  cy="130" r="15" />
+    <circle class="client" cx="90"  cy="120" r="15" />
+    <circle class="client" cx="100" cy="190" r="15" />
+    <circle class="patron" cx="150" cy="150" r="17" />
+    <circle class="client" cx="150" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Посередник</text>
+    <text class="detail" x="100" y="292">найвища центральність</text>
+    <text class="detail" x="100" y="310">за посередництвом</text>
+  </g>
+  <line class="divider" x1="440" y1="40" x2="440" y2="330" />
+
+  <!-- ======================================================== -->
+  <!-- ПАНЕЛЬ 3 — ВИПАДКОВО (будь-який активний посадовець)       -->
+  <!-- ======================================================== -->
+  <g id="panel-random" transform="translate(450,40)">
+    <path class="tie" d="M 100,60 L 45,140" /><path class="tie" d="M 100,60 L 100,140" />
+    <path class="tie" d="M 100,60 L 155,140" /><path class="tie" d="M 100,60 L 100,215" />
+    <path class="tie" d="M 45,140 L 100,215" /><path class="tie" d="M 155,140 L 100,215" />
+    <circle class="ring-b" cx="45"  cy="140" r="24" />
+    <circle class="ring-b" cx="155" cy="140" r="24" />
+    <circle class="patron" cx="100" cy="60"  r="17" />
+    <circle class="client" cx="45"  cy="140" r="15" />
+    <circle class="client" cx="100" cy="140" r="15" />
+    <circle class="client" cx="155" cy="140" r="15" />
+    <circle class="client" cx="100" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Випадково</text>
+    <text class="detail" x="100" y="294">будь-хто активний</text>
+  </g>
+  <line class="divider" x1="660" y1="40" x2="660" y2="330" />
+
+  <!-- ======================================================== -->
+  <!-- ПАНЕЛЬ 4 — КЛІЄНТИ (вилучати лише нижній ярус)             -->
+  <!-- ======================================================== -->
+  <g id="panel-clients" transform="translate(670,40)">
+    <path class="tie" d="M 100,60 L 45,140" /><path class="tie" d="M 100,60 L 100,140" />
+    <path class="tie" d="M 100,60 L 155,140" /><path class="tie" d="M 100,60 L 100,215" />
+    <path class="tie" d="M 45,140 L 100,215" /><path class="tie" d="M 155,140 L 100,215" />
+    <circle class="ring-b" cx="45"  cy="140" r="24" />
+    <circle class="ring-b" cx="100" cy="140" r="24" />
+    <circle class="ring-b" cx="155" cy="140" r="24" />
+    <circle class="ring-b" cx="100" cy="215" r="24" />
+    <circle class="patron" cx="100" cy="60"  r="17" />
+    <circle class="client" cx="45"  cy="140" r="15" />
+    <circle class="client" cx="100" cy="140" r="15" />
+    <circle class="client" cx="155" cy="140" r="15" />
+    <circle class="client" cx="100" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Клієнти</text>
+    <text class="detail" x="100" y="292">лише нижній ярус;</text>
+    <text class="detail" x="100" y="310">патронів не вилучають</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- ЛЕГЕНДА                                                   -->
+  <!-- ======================================================== -->
+  <g id="legend" transform="translate(0,20)">
+    <circle class="patron" cx="52"  cy="410" r="12" />
+    <text class="leg" x="74" y="415">патрон (хаб із високим ступенем)</text>
+    <circle class="client" cx="352" cy="410" r="12" />
+    <text class="leg" x="374" y="415">клієнт</text>
+    <circle class="ring-b" cx="502" cy="410" r="13" />
+    <text class="leg" x="524" y="415">вилучений у цій хвилі</text>
+    <text class="leg" x="40" y="446">Кожна панель застосовує окреме правило. Недоторканність патронів виключає верхній ярус із відбору;</text>
+    <text class="leg" x="40" y="468">тоді «ватажок» обирає клієнтів із найвищим ступенем, а верхівки не сягає жодне правило.</text>
+  </g>
+</svg>
+<figcaption><b>Рисунок 3.</b> Чотири способи вибору цілей для тієї самої мережі. Коли патрони недоторканні, кожне правило припадає на нижню ланку.</figcaption></figure>
+<p>Нас цікавить не лише обсяг виведених коштів, а й те, як мережа змінюється в часі. Скільки посадовців лишаються пов’язаними зв’язками, достатньо міцними для корупційних оборудок? Наскільки це число падає після кампанії? Скільки триває відновлення? Чи повертається мережа до попередньої форми, чи стає меншою й щільнішою, чи переносить діяльність до установ, за якими не стежать? Колапс також має чітке визначення: мережа вважається зруйнованою лише тоді, коли протягом тривалого часу не лишається жодного дієвого зв’язку й не відбувається жодної оборудки.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 445">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .axis-title { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .annotation { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann-l      { font: 18px 'Times New Roman', Times, serif; }
+      .note       { font: 16px 'Times New Roman', Times, serif; fill: #333; }
+      .axis       { stroke: #000; stroke-width: 2; }
+      .band       { fill: #ECECEC; }
+      .baseline   { stroke: #000; stroke-width: 2.5; }
+      .shock      { stroke: #333; stroke-width: 2; stroke-dasharray: 8,8; }
+      .curve      { stroke: #000; stroke-width: 3; fill: none; }
+      .curve-dash { stroke: #333; stroke-width: 3; fill: none; stroke-dasharray: 7,7; }
+      .measure    { stroke: #000; stroke-width: 2; }
+    ]]></style>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ==================================================== -->
+  <!-- PRE-SHOCK BAND                                       -->
+  <!-- ==================================================== -->
+  <g id="band">
+    <rect class="band" x="70" y="105" width="730" height="30"/>
+    <text class="note" x="78" y="100">рівень до втручання</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- AXES                                                 -->
+  <!-- ==================================================== -->
+  <g id="axes">
+    <line class="axis" x1="70" y1="25" x2="70" y2="388"/>
+    <polygon points="66,33 74,33 70,25" fill="#000"/>
+    <line class="axis" x1="70" y1="388" x2="800" y2="388"/>
+    <polygon points="792,384 792,392 800,388" fill="#000"/>
+    <text class="axis-title" x="435" y="428">Час</text>
+    <text class="axis-title" transform="translate(26,205) rotate(-90)">Спроможність мережі</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- BASELINE, SHOCK, TRAJECTORIES                        -->
+  <!-- ==================================================== -->
+  <g id="trajectories">
+    <line class="baseline" x1="70" y1="120" x2="280" y2="120"/>
+    <line class="shock" x1="280" y1="32" x2="280" y2="388"/>
+    <text class="ann-l" x="290" y="48">Втручання правоохоронних органів</text>
+    <path class="curve" d="M 280,120 C 310,180 340,285 380,308"/>
+    <path class="curve" d="M 380,308 C 460,296 540,215 615,152 C 665,128 720,121 795,120"/>
+    <path class="curve-dash" d="M 380,308 C 440,292 505,245 565,228 L 795,224"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- ROBUSTNESS - vertical double arrow at the trough     -->
+  <!-- ==================================================== -->
+  <g id="robustness">
+    <line class="measure" x1="380" y1="145" x2="380" y2="295"/>
+    <polygon points="376,145 384,145 380,137" fill="#000"/>
+    <polygon points="376,295 384,295 380,303" fill="#000"/>
+    <text class="ann-l" x="392" y="200">Опірність</text>
+    <text class="note" x="392" y="222">(негайна шкода)</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- REBOUNDING - horizontal double arrow to re-entry     -->
+  <!-- ==================================================== -->
+  <g id="rebounding">
+    <line class="measure" x1="288" y1="93" x2="632" y2="93"/>
+    <polygon points="288,89 288,97 280,93" fill="#000"/>
+    <polygon points="632,89 632,97 640,93" fill="#000"/>
+    <text class="annotation" x="450" y="78">Відновлюваність: час повернення</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- LEGEND                                               -->
+  <!-- ==================================================== -->
+  <g id="legend">
+    <line class="curve" x1="585" y1="40" x2="623" y2="40"/>
+    <text class="note" x="631" y="45">відновлення (еластичність)</text>
+    <line class="curve-dash" x1="585" y1="66" x2="623" y2="66"/>
+    <text class="note" x="631" y="71">адаптація (нова структура)</text>
+  </g>
+</svg>
+<figcaption><b>Рисунок 4.</b> Як читати один прогін. Наскільки падає сила мережі після кампанії і скільки триває відновлення, якщо воно взагалі відбувається.</figcaption></figure>
+<p>Початковий результат невтішний. За необмеженого найму, якщо арешти не підвищують обережність, саме лише усунення посадовців не руйнує мережу, хоч би якою масштабною була кампанія. Установи знову набирають людей, учасники мережі залучають новачків, і виведення коштів відновлюється. Це перегукується з попередніми висновками щодо наркоторговельних організацій і свідчить, що та сама логіка діє й у корупційних мережах. Мережа руйнується лише тоді, коли середовище обертається проти неї: або надмірна обережність доводить її до паралічу, або висока суспільна довіра підтримує дієвість аудиту.</p>
+<p>Звідси випливають три дослідницькі питання. Яка стратегія вибору цілей завдає найтривалішої шкоди? Чи ефективніший один зосереджений удар за кілька менших? І головне: чи по-різному працює та сама кампанія там, де суспільна довіра висока, і там, де вона низька? Очікування сформульовано заздалегідь: у суспільстві з низькою довірою корупційна мережа має бути стійкішою, а недоторканність патронів має змінювати те, яка стратегія взагалі може спрацювати.</p>
+<p>Наш підхід поєднує два напрями досліджень, які рідко перетинаються: вивчення того, як злочинні мережі переживають тиск правоохоронців, і вивчення корупції. Головний внесок полягає в тому, щоб об’єднати їх і розглядати аудит як частину суспільства, а не як зовнішню силу.</p>
+<p>Цю систему реалізовано в <a class="model-link" href="model.html" title="Запустити модель у браузері">NetLogo</a>. Користувач обирає цілі, кількість посадовців для усунення і формат кампанії — одна хвиля чи кілька. Інші налаштування роблять патронів недоторканними або задають високий чи низький рівень суспільної довіри. Графік показує, як мережа слабшає, а потім, у деяких випадках, відновлюється. Порівняння тієї самої стратегії «удару по ватажку» за високої та низької довіри наочно показує центральний аргумент дослідження.</p>
+</main>
+  <footer class="page-footer">Артем Сердюк · Національний університет «Києво-Могилянська академія» · серпень 2026 року</footer>
+  <script>
+  (function () {
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('.narration'));
+    var players = [];
+    blocks.forEach(function (block) {
+      var audio = block.querySelector('audio');
+      var button = block.querySelector('.narration-btn');
+      if (!audio || !button) { return; }
+      var label = button.querySelector('.narration-btn-label');
+      var seek = block.querySelector('.narration-seek');
+      var clock = block.querySelector('.narration-time');
+      var scrubbing = false;
+      players.push(audio);
+
+      function stamp(value) {
+        if (!isFinite(value) || value < 0) { return '\u2013:\u2013\u2013'; }
+        var minutes = Math.floor(value / 60);
+        var seconds = Math.floor(value % 60);
+        return minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+      }
+      function paint() {
+        if (clock) { clock.textContent = stamp(audio.currentTime) + ' / ' + stamp(audio.duration); }
+        if (seek && !scrubbing && isFinite(audio.duration)) {
+          seek.max = audio.duration;
+          seek.value = audio.currentTime;
+        }
+      }
+      function state(playing) {
+        button.classList.toggle('is-playing', playing);
+        button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        if (label) {
+          label.textContent = playing
+            ? button.getAttribute('data-label-pause')
+            : button.getAttribute('data-label-play');
+        }
+      }
+      button.addEventListener('click', function () {
+        if (audio.paused) {
+          players.forEach(function (other) { if (other !== audio) { other.pause(); } });
+          var started = audio.play();
+          if (started && started.catch) { started.catch(function () { state(false); }); }
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener('play', function () { state(true); });
+      audio.addEventListener('pause', function () { state(false); });
+      audio.addEventListener('ended', function () { state(false); audio.currentTime = 0; paint(); });
+      audio.addEventListener('loadedmetadata', paint);
+      audio.addEventListener('timeupdate', paint);
+      if (seek) {
+        seek.addEventListener('input', function () {
+          scrubbing = true;
+          if (clock) { clock.textContent = stamp(Number(seek.value)) + ' / ' + stamp(audio.duration); }
+        });
+        seek.addEventListener('change', function () {
+          scrubbing = false;
+          audio.currentTime = Number(seek.value);
+        });
+      }
+      paint();
+    });
+  })();
+  </script>
+</body>
+</html>

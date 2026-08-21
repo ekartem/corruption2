@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Наративний опис агентної моделі «Патронажна темна мережа».">
+  <meta name="generator" content="Pandoc + custom standalone HTML conversion">
+  <title>Модель «Патронажна темна мережа»: наративний опис</title>
+  <style>
+:root {
+color-scheme: light;
+--canvas: #e8eff3;
+--paper: #fffdfa;
+--ink: #263641;
+--muted: #667784;
+--accent: #2f7180;
+--accent-dark: #1f4d59;
+--accent-soft: #dcecef;
+--line: #c7d6dc;
+--link: #9a4f38;
+--focus: #b85e43;
+--shadow: 0 18px 48px rgba(32, 72, 84, 0.12);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--canvas); }
+body {
+margin: 0;
+color: var(--ink);
+background:
+radial-gradient(circle at 12% 7%, rgba(255, 255, 255, 0.92), transparent 29rem),
+radial-gradient(circle at 88% 24%, rgba(174, 207, 215, 0.26), transparent 27rem),
+var(--canvas);
+font-family: Aptos, Calibri, "Segoe UI", Arial, sans-serif;
+font-size: 17px;
+line-height: 1.6;
+}
+.site-bar {
+width: min(1080px, calc(100% - 32px));
+margin: 20px auto 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+color: var(--muted);
+font-size: 0.82rem;
+}
+.site-bar > a {
+flex: none;
+color: var(--accent-dark);
+font-weight: 700;
+white-space: nowrap;
+text-decoration: none;
+}
+.site-bar > a:hover { color: var(--link); }
+.site-bar > a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-label { flex: 1 1 auto; text-align: center; letter-spacing: 0.04em; }
+.lang-switch {
+display: inline-flex;
+flex: none;
+gap: 3px;
+padding: 3px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 999px;
+box-shadow: 0 2px 6px rgba(32, 72, 84, 0.08);
+}
+.lang-opt {
+display: inline-flex;
+min-width: 58px;
+min-height: 30px;
+align-items: center;
+justify-content: center;
+padding: 0 13px;
+color: var(--accent-dark);
+background: transparent;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+line-height: 1.1;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 150ms ease, color 150ms ease;
+}
+.lang-opt:hover { color: var(--accent-dark); background: var(--accent-soft); }
+.lang-opt[aria-current] { color: #ffffff; background: var(--accent); box-shadow: 0 1px 3px rgba(31,77,89,.35); }
+.lang-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main.document {
+width: min(1080px, calc(100% - 32px));
+margin: 16px auto 34px;
+padding: 64px 76px 80px;
+background: var(--paper);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+margin: 0 0 18px;
+color: var(--accent-dark);
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(2rem, 4vw, 2.75rem);
+font-weight: 500;
+line-height: 1.12;
+letter-spacing: -0.025em;
+}
+.doc-byline {
+display: grid;
+gap: 2px;
+margin: 0 0 32px;
+padding: 0 0 16px;
+color: var(--muted);
+border-bottom: 1px solid var(--line);
+font-size: 0.85rem;
+line-height: 1.45;
+}
+.doc-byline .byline-name { color: var(--ink); font-size: 0.95rem; font-weight: 700; }
+.doc-byline .byline-copy { margin-top: 4px; font-size: 0.78rem; }
+.doc-byline a { color: var(--link); }
+h2 {
+margin: 46px 0 15px;
+padding-top: 10px;
+color: var(--accent-dark);
+font-size: 1.46rem;
+line-height: 1.25;
+border-top: 1px solid var(--line);
+}
+h3 {
+margin: 30px 0 10px;
+color: #355e68;
+font-size: 1.13rem;
+line-height: 1.3;
+}
+p { margin: 0 0 0.92em; }
+ul, ol { margin: 0.4em 0 1.05em; padding-left: 1.55em; }
+li { margin: 0.3em 0; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+.model-link { font-weight: 700; }
+.model-link::after { content: "\00a0\25b8"; font-size: 0.86em; }
+strong { color: #213f48; }
+code {
+padding: 0.1em 0.34em;
+color: #245662;
+background: #e8f0f2;
+border-radius: 4px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+font-size: 0.84em;
+}
+.narration {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 11px;
+margin: 0 0 34px;
+padding: 12px 15px;
+background: var(--accent-soft);
+border: 1px solid var(--line);
+border-radius: 12px;
+}
+.narration-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+min-height: 40px;
+padding: 0 18px 0 15px;
+color: #ffffff;
+background: var(--accent);
+border: 1px solid var(--accent);
+border-radius: 999px;
+font-family: inherit;
+font-size: 0.84rem;
+font-weight: 800;
+line-height: 1.2;
+cursor: pointer;
+transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.narration-btn:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(31, 77, 89, 0.18); }
+.narration-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.narration-btn svg { flex: none; width: 14px; height: 14px; fill: currentColor; }
+.narration-btn .icon-pause { display: none; }
+.narration-btn.is-playing .icon-play { display: none; }
+.narration-btn.is-playing .icon-pause { display: inline; }
+.narration-btn--compact { min-height: 35px; padding: 0 15px 0 12px; font-size: 0.78rem; }
+.narration audio { display: none; }
+.narration-note a { color: var(--link); }
+.narration-seek {
+flex: 1 1 150px;
+min-width: 110px;
+height: 6px;
+margin: 0;
+accent-color: var(--accent);
+cursor: pointer;
+}
+.narration-time {
+flex: none;
+color: var(--accent-dark);
+font-size: 0.78rem;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+}
+.narration-note { flex: 1 1 100%; margin: 0; color: var(--muted); font-size: 0.76rem; line-height: 1.4; }
+figure {
+margin: 32px auto 26px;
+padding: 15px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 11px;
+break-inside: avoid;
+overflow-x: auto;
+}
+figure img,
+figure svg,
+img.diagram {
+display: block;
+width: 100%;
+min-width: 660px;
+height: auto;
+margin: 0 auto;
+}
+figcaption {
+margin-top: 13px;
+color: var(--muted);
+font-size: 0.88rem;
+line-height: 1.45;
+}
+figcaption b, figcaption strong { color: var(--ink); font-weight: 700; }
+.table-wrap { width: 100%; margin: 12px 0 30px; overflow-x: auto; }
+table {
+width: 100%;
+margin: 12px 0 30px;
+border-collapse: collapse;
+font-size: 0.9rem;
+line-height: 1.42;
+}
+thead { background: var(--accent-soft); }
+th, td {
+padding: 10px 11px;
+vertical-align: top;
+text-align: left;
+border: 1px solid var(--line);
+}
+th { color: var(--accent-dark); font-weight: 700; }
+tbody tr:nth-child(even) { background: #f8fbfb; }
+.page-footer {
+width: min(1080px, calc(100% - 32px));
+margin: 0 auto 30px;
+color: var(--muted);
+text-align: center;
+font-size: 0.78rem;
+line-height: 1.5;
+}
+@media (max-width: 760px) {
+body { font-size: 16px; }
+.site-bar { margin-top: 14px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.site-label { display: none; }
+main.document { width: 100%; margin: 12px 0 0; padding: 36px 20px 56px; border-inline: 0; border-radius: 0; }
+figure { margin-inline: -8px; padding: 9px; }
+.narration { margin-inline: 0; }
+.narration-btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.narration-btn, .lang-opt { transition: none; }
+.narration-btn:hover { transform: none; }
+}
+@media print {
+@page { size: A4; margin: 18mm 17mm 20mm; }
+html, body { background: #ffffff; }
+body { color: #000000; font-size: 10.5pt; line-height: 1.42; }
+.site-bar, .page-footer, .narration { display: none; }
+main.document { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+h1 { color: #000000; font-size: 22pt; }
+.doc-byline { padding: 0; color: #333333; background: transparent; border: 0; }
+h2 { margin-top: 24pt; color: #000000; font-size: 14pt; break-after: avoid; }
+h3 { color: #000000; break-after: avoid; }
+figure { padding: 0; border: 0; overflow: visible; }
+figure img, figure svg, img.diagram { min-width: 0; }
+table { font-size: 8.5pt; break-inside: auto; }
+tr, figure, figcaption { break-inside: avoid; }
+thead { display: table-header-group; }
+a { color: inherit; text-decoration: none; }
+.model-link::after { content: ""; }
+}
+</style>
+</head>
+<body>
+  <nav class="site-bar" aria-label="Навігація документа">
+    <a href="index.html">← Огляд</a>
+    <span class="site-label">Опис моделі · Патронажна темна мережа</span>
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="darknet-model-description_en.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="darknet-model-description_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <main class="document">
+<h1 id="модель-патронажна-темна-мережа-наративний-опис">Модель
+«Патронажна темна мережа»: наративний опис</h1>
+<p class="doc-byline">
+<span class="byline-name">Артем Сердюк</span>
+<span class="byline-affil">Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
+<span class="byline-copy">Серпень 2026 року · © 2026 Артем Сердюк. Усі права застережено.</span>
+</p>
+<p>Супровідний документ до дослідницької пропозиції про стійкість корупційних мереж.</p>
+<p>Цей документ описує модель <a class="model-link" href="model.html" title="Запустити модель у браузері"><em>Патронажна темна мережа</em></a> —
+симуляційний інструмент дослідження стійкості. У моделі багато окремих
+посадовців, кожен із яких діє за кількома простими правилами, разом
+утворюють корупційну мережу без єдиного проєктувальника, а потім
+зазнають цілеспрямованого втручання, покликаного її зруйнувати. За
+рівнем деталізації цей опис посідає проміжне місце між односторінковою
+специфікацією та повним протоколом ODD, який буде підготовлено згодом і
+який є прийнятим стандартом документування агентних моделей. У ньому
+немає таблиць параметрів, рівнянь і коду. Коли читачеві, що перевіряє
+реалізацію, може знадобитися точний ідентифікатор, назву процедури або
+змінної один раз подано в дужках. Модель перевірено за допомогою серій
+прогонів без графічного інтерфейсу в <a class="model-link" href="model.html" title="Запустити модель у браузері">NetLogo 7.0.4</a> (серпень 2026
+року).</p>
+<h2 id="призначення">Призначення</h2>
+<p>Модель дає змогу відповідати на причинні питання, які неможливо
+дослідити на реальній корупційній мережі: які наслідки має одна
+стратегія руйнування порівняно з іншою та як вони відрізняються між
+інституційними середовищами. Це дослідницький інструмент, а не об’єкт
+дослідження. Дослідження з’ясовує, яке правило відбору посадовців для
+вилучення завдає патронально-клієнтській мережі найбільшої шкоди й
+найдовше затримує її відновлення; як на результат впливають
+інтенсивність і часовий режим вилучення; а також чи змінює ці відповіді
+середовище суспільної довіри.</p>
+<p>Визначальна особливість моделі полягає в тому, що нагляд є частиною
+змодельованого суспільства, а не зовнішньою силою. Інститути тут
+фінансуються з публічних бюджетів і отримують інформацію від громадян та
+громадських наглядачів. І обсяг ресурсів, і надходження інформації
+залежать від суспільної довіри — тієї самої довіри, яку підриває
+корупція. Тому суспільства з низькою і високою довірою утворюють у
+моделі різні умови протидії мережі, що дає змогу використовувати
+середовище як експериментальну змінну.</p>
+<p>Модель свідомо обмежена. Вона не відтворює конкретної країни,
+скандалу чи товару: посадовці захоплюють абстрактні бюджетні потоки, а
+не торгують товарами. Модель також не калібровано для прогнозування
+наслідків реальної кампанії в конкретному місці. Її створено для
+порівняння стратегій і середовищ та для перевірки того, які
+закономірності досліджень злочинних мереж залишаються чинними щодо
+корупційних мереж. Вона пропонує набір сценаріїв для аналізу, а не
+прогноз.</p>
+<h2 id="світ">Світ</h2>
+<figure>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDYwIiBoZWlnaHQ9Ijc0MCIgdmlld0JveD0iMCAwIDEwNjAgNzQwIj4KICA8ZGVmcz4KICAgIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+CiAgICAgIC5uLXRpdGxlICAgIHsgZm9udDogYm9sZCAyMHB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMwMDA7IH0KICAgICAgLm4tc3ViICAgICAgeyBmb250OiAxNnB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMwMDA7IH0KICAgICAgLm4tdGl0bGUtbHQgeyBmb250OiBib2xkIDIwcHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogI0ZGRjsgfQogICAgICAubi1zdWItbHQgICB7IGZvbnQ6IDE2cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogI0ZGRjsgfQogICAgICAuZWxhYmVsICAgICB7IGZvbnQ6IDE4cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzAwMDsgfQogICAgICAubGVnICAgICAgICB7IGZvbnQ6IDE1cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IHN0YXJ0OyBmaWxsOiAjMDAwOyB9CiAgICAgIC5sYmcgICAgICAgIHsgZmlsbDogI0ZGRjsgZmlsbC1vcGFjaXR5OiAwLjkyOyBzdHJva2U6IG5vbmU7IH0KICAgICAgLm1vbmV5IHsgZmlsbDogI0ZGRjsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmNpdmlsIHsgZmlsbDogdXJsKCNzdHJpcGVzKTsgc3Ryb2tlOiAjNTU1OyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmVudiAgIHsgZmlsbDogIzY2Njsgc3Ryb2tlOiAjRkZGOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmNhbXBhaWduIHsgZmlsbDogI0ZGRjsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDM7IHN0cm9rZS1kYXNoYXJyYXk6IDEwLDY7IH0KICAgICAgLmFycm93ICAgeyBzdHJva2U6ICMwMDA7IHN0cm9rZS13aWR0aDogMjsgZmlsbDogbm9uZTsgbWFya2VyLWVuZDogdXJsKCNhcnJvd2hlYWQpOyB9CiAgICAgIC5hcnJvdy1kIHsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IGZpbGw6IG5vbmU7IHN0cm9rZS1kYXNoYXJyYXk6IDgsNjsgbWFya2VyLWVuZDogdXJsKCNhcnJvd2hlYWQpOyB9CiAgICA8L3N0eWxlPgogICAgPG1hcmtlciBpZD0iYXJyb3doZWFkIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMTAiIHJlZlk9IjMuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiMwMDAiIC8+PC9tYXJrZXI+CiAgICA8cGF0dGVybiBpZD0ic3RyaXBlcyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+CiAgICAgIDxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNFOEU4RTgiIC8+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjgiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIiAvPjwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwNjAiIGhlaWdodD0iNzQwIiBmaWxsPSIjRkZGIiAvPgoKICA8ZyBpZD0iZWRnZXMiPgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDIwMCwxMjAgTCA0MTUsMTk2IiAvPgogICAgPHJlY3QgY2xhc3M9ImxiZyIgeD0iMjA1IiB5PSIxMjgiIHdpZHRoPSIyMDAiIGhlaWdodD0iNDgiIC8+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSIzMDUiIHk9IjE0NiI+0L/RgNC40LzRg9GBOjwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjMwNSIgeT0iMTY4Ij7RgdC/0ZbQudC80LDRgtC4INC5INGD0YHRg9C90YPRgtC4PC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDg4MCwzNTAgTCA2NTUsMjQwIiAvPgogICAgPHJlY3QgY2xhc3M9ImxiZyIgeD0iNjk1IiB5PSIyNjIiIHdpZHRoPSIxNDAiIGhlaWdodD0iNDgiIC8+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSI3NjUiIHk9IjI4MCI+0LzQvtC90ZbRgtC+0YDQuNC90LMg4oaSPC90ZXh0PgogICAgPHRleHQgY2xhc3M9ImVsYWJlbCIgeD0iNzY1IiB5PSIzMDIiPtGA0L7Qt9C60YDQuNGC0YLRjzwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSA1NDUsMjUwIEwgNTkwLDU0MCIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjQ3MCIgeT0iMzcyIiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjQ4IiAvPgogICAgPHRleHQgY2xhc3M9ImVsYWJlbCIgeD0iNTU2IiB5PSIzOTAiPtGA0L7Qt9C60YDQuNGC0YLRjzo8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSI1NTYiIHk9IjQxMiI+0YnQviDQsdCw0YfQuNGC0Ywg0LPRgNC+0LzQsNC00YHRjNC60ZbRgdGC0Yw8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gMzAwLDMzMCBMIDQ0OCwyNTIiIC8+CiAgICA8cmVjdCBjbGFzcz0ibGJnIiB4PSIyODYiIHk9IjI2NiIgd2lkdGg9IjIxMiIgaGVpZ2h0PSIyNyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjM5MiIgeT0iMjg1Ij7Qt9Cw0YXQvtC/0LvQtdC90L3RjyDRgNC10YHRg9GA0YHRltCyLCDQt9C80ZbRidC10L3QvdGPPC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDE4NSwzOTIgTCAxODUsNTEwIiAvPgogICAgPHJlY3QgY2xhc3M9ImxiZyIgeD0iMTk2IiB5PSI0MjgiIHdpZHRoPSI4NiIgaGVpZ2h0PSIyNyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjIzOSIgeT0iNDQ3Ij7QstGW0LTQutCw0YLQuDwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSAxNjUsNTEwIEwgMTY1LDM5MiIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjcyIiB5PSI0MjgiIHdpZHRoPSI4MiIgaGVpZ2h0PSIyNyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjExMyIgeT0iNDQ3Ij7Qt9Cw0YXQuNGB0YI8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gNjkwLDU2NSBMIDkzMCw0MTQiIC8+CiAgICA8cmVjdCBjbGFzcz0ibGJnIiB4PSI3NjIiIHk9IjQ3MCIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjI3IiAvPgogICAgPHRleHQgY2xhc3M9ImVsYWJlbCIgeD0iODAxIiB5PSI0ODkiPtGD0YfQsNGB0YLRjDwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdy1kIiBkPSJNIDU2MCw1NDAgTCAxNjUsMTI0IiAvPgogICAgPHJlY3QgY2xhc3M9ImxiZyIgeD0iMTg4IiB5PSIyMDYiIHdpZHRoPSIxNjYiIGhlaWdodD0iNDgiIC8+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSIyNzEiIHk9IjIyNCI+0LTQvtCy0ZbRgNCwINGE0ZbQvdCw0L3RgdGD0ZQ8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSIyNzEiIHk9IjI0NiI+0Lkg0LvQtdCz0ZbRgtC40LzRg9GUINCw0YPQtNC40YI8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gODYwLDYxMiBMIDY0MCw2NDggTCAzMDAsMzkyIiBtYXJrZXItc3RhcnQ9InVybCgjYXJyb3doZWFkKSIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjY2MiIgeT0iNjE0IiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjI3IiAvPgogICAgPHRleHQgY2xhc3M9ImVsYWJlbCIgeD0iNzUwIiB5PSI2MzMiPtC30LDQu9GD0YfQtdC90L3RjyAvINC/0L7QstC10YDQvdC10L3QvdGPPC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDY1OCwxMDAgTCAzOTAsMTYwIEwgMzIyLDMzMCIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjM5NiIgeT0iMTIwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI3IiAvPgogICAgPHRleHQgY2xhc3M9ImVsYWJlbCIgeD0iNTE2IiB5PSIxMzkiPtCy0LjQu9GD0YfQsNGUINC30LAg0L/QvtC30LjRhtGW0ZTRjiDQsiDQvNC10YDQtdC20ZY8L3RleHQ+CiAgPC9nPgoKICA8ZyBpZD0ibm9kZXMiPgogICAgPGc+PHJlY3QgY2xhc3M9ImVudiIgeD0iODAiIHk9IjU2IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjY0IiByeD0iNiIgLz4KICAgICAgPHRleHQgY2xhc3M9Im4tdGl0bGUtbHQiIHg9IjIwMCIgeT0iODQiPtCU0LXRgNC20LDQstC90LjQuSDQsNGD0LTQuNGCPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWItbHQiIHg9IjIwMCIgeT0iMTA2Ij7Qt9C80ZbQvdC90LjQuSDQvdCw0LHRltGAINCy0YPQt9C70ZbQsjwvdGV4dD48L2c+CiAgICA8Zz48cmVjdCBjbGFzcz0iY2FtcGFpZ24iIHg9IjYzNSIgeT0iNDAiIHdpZHRoPSIzNjAiIGhlaWdodD0iNzAiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZSIgeD0iODE1IiB5PSI3MCI+0JrQsNC80L/QsNC90ZbRjyDRgNGD0LnQvdGD0LLQsNC90L3RjzwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9Im4tc3ViIiB4PSI4MTUiIHk9Ijk0Ij7Cq9Cy0LDRgtCw0LbQvtC6wrsgLyDCq9C/0L7RgdC10YDQtdC00L3QuNC6wrsgLyDQstC40L/QsNC00LrQvtCy0L4gLyDCq9C60LvRltGU0L3RgtC4wrs8L3RleHQ+PC9nPgogICAgPGc+PHJlY3QgY2xhc3M9ImVudiIgeD0iNDE1IiB5PSIxODYiIHdpZHRoPSIyNDAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZS1sdCIgeD0iNTM1IiB5PSIyMTQiPtCg0LXRgdGD0YDRgdC90ZYg0LLRg9C30LvQuDwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9Im4tc3ViLWx0IiB4PSI1MzUiIHk9IjIzNiI+0LrQvtGI0YLQuDsg0LTQstCwINC60LDQvdCw0LvQuDwvdGV4dD48L2c+CiAgICA8Zz48cmVjdCBjbGFzcz0ibW9uZXkiIHg9IjYwIiB5PSIzMjgiIHdpZHRoPSIyNjAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZSIgeD0iMTkwIiB5PSIzNTYiPtCf0L7RgdCw0LTQvtCy0YbRliAo0LrQu9GW0ZTQvdGC0LgpPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWIiIHg9IjE5MCIgeT0iMzc4Ij7Qt9Cw0YXQvtC/0LvRjtGO0YLRjDsg0ZfRhSDQvNC+0LbQvdCwINCy0LjQutGA0LjRgtC4PC90ZXh0PjwvZz4KICAgIDxnPjxyZWN0IGNsYXNzPSJtb25leSIgeD0iNjUiIHk9IjUxMCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI2NCIgcng9IjYiIC8+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXRpdGxlIiB4PSIxOTAiIHk9IjUzOCI+0J/QsNGC0YDQvtC90Lg8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXN1YiIgeD0iMTkwIiB5PSI1NjAiPtGF0LDQsdC4OyDRl9GFINC90LUg0LvQvtCy0LvRj9GC0Ywg0L3QsCDQs9Cw0YDRj9GH0L7QvNGDPC90ZXh0PjwvZz4KICAgIDxnPjxyZWN0IGNsYXNzPSJjaXZpbCIgeD0iODgwIiB5PSIzNTAiIHdpZHRoPSIxNjAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZSIgeD0iOTYwIiB5PSIzNzgiPtCd0LDQs9C70Y/QtNCw0YfRljwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9Im4tc3ViIiB4PSI5NjAiIHk9IjQwMCI+0YDQtdCw0LPRg9GO0YLRjCDQvdCwINC90LXQtNC+0LLRltGA0YM8L3RleHQ+PC9nPgogICAgPGc+PHJlY3QgY2xhc3M9ImNpdmlsIiB4PSI0ODAiIHk9IjU0MCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI2NCIgcng9IjYiIC8+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXRpdGxlIiB4PSI2MTAiIHk9IjU2OCI+0JPRgNC+0LzQsNC00Y/QvdC4PC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWIiIHg9IjYxMCIgeT0iNTkwIj7RltC90YHRgtC40YLRg9GG0ZbQudC90LAg0LTQvtCy0ZbRgNCwPC90ZXh0PjwvZz4KICAgIDxnPjxyZWN0IGNsYXNzPSJtb25leSIgeD0iODU1IiB5PSI1ODAiIHdpZHRoPSIxODAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZSIgeD0iOTQ1IiB5PSI2MDgiPtCg0LXQt9C10YDQsjwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9Im4tc3ViIiB4PSI5NDUiIHk9IjYzMCI+0LfQsNC60YDQuNGC0LAg0L/QvtC/0YPQu9GP0YbRltGPPC90ZXh0PjwvZz4KICA8L2c+CgogIDxnIGlkPSJsZWdlbmQiPgogICAgPHJlY3QgY2xhc3M9Im1vbmV5IiB4PSIzMCIgeT0iNjYwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTgiIHJ4PSIzIiAvPgogICAgPHRleHQgY2xhc3M9ImxlZyIgeD0iNjQiIHk9IjY3NCI+0LrQvtGA0YPQv9GG0ZbQudC90LAg0LzQtdGA0LXQttCwPC90ZXh0PgogICAgPHJlY3QgY2xhc3M9ImNpdmlsIiB4PSIyMjUiIHk9IjY2MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE4IiByeD0iMyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJsZWciIHg9IjI1OSIgeT0iNjc0Ij7Qs9GA0L7QvNCw0LTRgdGM0LrQuNC5INC90LDQs9C70Y/QtDwvdGV4dD4KICAgIDxyZWN0IGNsYXNzPSJlbnYiIHg9IjQzMCIgeT0iNjYwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTgiIHJ4PSIzIiAvPgogICAgPHRleHQgY2xhc3M9ImxlZyIgeD0iNDY0IiB5PSI2NzQiPtGB0LXRgNC10LTQvtCy0LjRidC1PC90ZXh0PgogICAgPHJlY3QgY2xhc3M9ImNhbXBhaWduIiB4PSI1ODUiIHk9IjY2MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE4IiByeD0iMyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJsZWciIHg9IjYxOSIgeT0iNjc0Ij7QtNC+0YHQu9GW0LTQttGD0LLQsNC90LUg0LLRgtGA0YPRh9Cw0L3QvdGPPC90ZXh0PgogICAgPHRleHQgY2xhc3M9ImxlZyIgeD0iMzAiIHk9IjcwNiI+0LfQsNC60YDQuNGC0LUg0YHRg9GB0L/RltC70YzRgdGC0LLQvjog0LfQsNCz0LDQu9GM0L3QsCDRh9C40YHQtdC70YzQvdGW0YHRgtGMINCz0YDQvtC80LDQtNGP0L0sINC/0L7RgdCw0LTQvtCy0YbRltCyINGWINC90LDQs9C70Y/QtNCw0YfRltCyINGB0YLQsNC70LAgKNCw0LrRgtC40LLQvdGWICsg0YDQtdC30LXRgNCyKTsg0L7QsdC80ZbQvSDQstGW0LTQsdGD0LLQsNGU0YLRjNGB0Y8g0YfQtdGA0LXQtyDQt9Cy4oCZ0Y/Qt9C60Lgg0YHQv9GW0LLRg9GH0LDRgdGC0ZY8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0ibGVnIiB4PSIzMCIgeT0iNzI4Ij7Qt9Cy4oCZ0Y/Qt9C60Lgg0YHQv9GW0LLRg9GH0LDRgdGC0ZYg0LzRltC2INC/0L7RgdCw0LTQvtCy0YbRj9C80Lgg0L3QtSDQv9C+0LrQsNC30LDQvdC+INC00LvRjyDRh9C40YLQsNCx0LXQu9GM0L3QvtGB0YLRljsg0LHQtdC30L/QtdC60L7QstCwINC/0L7Qt9C40YbRltGPINCy0LjQt9C90LDRh9Cw0ZQsINGP0LrRliDQtyDQvdC40YUg0LzQvtC20L3QsCDQstC40LrQvtGA0LjRgdGC0L7QstGD0LLQsNGC0Lg8L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" class="diagram" alt="Рисунок 1. Архітектура моделі: патронально-клієнтська мережа, ресурсні вузли, які вона захоплює, два канали нагляду, суспільство, довіра якого забезпечує інститути ресурсами й інформацією, та кампанія руйнування, що вилучає посадовців за їхньою позицією в мережі." />
+<figcaption aria-hidden="true">Рисунок 1. Архітектура моделі:
+патронально-клієнтська мережа, ресурсні вузли, які вона захоплює, два
+канали нагляду, суспільство, довіра якого забезпечує інститути ресурсами
+й інформацією, та кампанія руйнування, що вилучає посадовців за їхньою
+позицією в мережі.</figcaption>
+</figure>
+<p>Кожен прогін моделює одне закрите суспільство. Воно складається з
+трьох груп, а загальна чисельність населення не змінюється: звичайних
+громадян, посадовців і громадських наглядачів. Кожен посадовець і
+наглядач перебуває або в активному стані, або в резерві; після
+завершення активної діяльності агент повертається до резерву, а не
+зникає. Сталість чисельності є жорстким правилом, яке перевіряють на
+кожному такті (tick): якщо чисельність населення зміниться, прогін
+зупиниться з помилкою. Закрита популяція дає змогу моделювати реальне
+заміщення. Вилученого посадовця не видаляють зі світу, а повертають до
+резерву, з якого мережа може згодом залучити його знову. Саме заміщення,
+а не опір вилученню, є механізмом довговічності прихованих мереж.</p>
+<p>Посадовці поділяються на два яруси. Більшість становлять клієнти, які
+безпосередньо захоплюють ресурси і яких можна викрити. Невелика частина
+— патрони, що виконують роль центральних вузлів: отримують частку
+захопленого клієнтами, забезпечують їм захист і не мають прямого доступу
+до ресурсних вузлів. Тому звичайний примус, який дає змогу викрити
+посадовця лише під час корупційної дії, їх не охоплює. Клієнт стає
+патроном, коли набуває достатньої центральності, виміряної кількістю
+його зв’язків співучасті; неактивний патрон може повернутися до статусу
+клієнта. Так утворюється патронально-клієнтська піраміда
+неопатримоніального порядку, у якій захист надається згори, а верхній
+ярус користується майже цілковитою безкарністю (Fisun, 2016).</p>
+<p>Посадовців поєднує мережа зв’язків співучасті. Кожен зв’язок є
+заснованим на довірі каналом між двома посадовцями й має певну вагу:
+корупційний обмін може відбуватися через нього лише за достатньої
+міцності. Початкову мережу сформовано так, що кілька патронів мають
+багато зв’язків, а більшість клієнтів — мало. Це відтворює щільне ядро й
+розріджену периферію, виявлені під час реконструкції корупційних справ
+(Diviák, Dijkstra, &amp; Snijders, 2019). Новачків включають до мережі
+через зв’язки з колегами, з якими вони працюють, і, що особливо важливо,
+з патроном, якому підпорядковані ці колеги. Завдяки цьому мережа
+складається з виразних пірамід, поєднаних мостами, а не з розсипу
+ізольованих осередків.</p>
+<p>Під мережею посадовців розташовані ресурсні вузли — точки, через які
+проходять бюджетні кошти і які захоплює мережа. Кожен вузол має потік
+коштів і два окремі показники нагляду, описані далі. Середовище
+утворюють спонсори, що фінансують вузли; громадяни з різними рівнями
+інституційної довіри; та наглядачі, які спрямовують увагу туди, де
+суспільна недовіра найвища. Громадяни відтворюють у моделі середовище
+довіри, завдяки чому нагляд є інституційно вбудованим, а не
+зовнішнім.</p>
+<h2 id="нагляд-у-двох-каналах">Нагляд у двох каналах</h2>
+<figure>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4ODAiIGhlaWdodD0iNDcwIiB2aWV3Qm94PSIwIDAgODgwIDQ3MCI+CiAgPGRlZnM+CiAgICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgogICAgICAubi10aXRsZSAgICB7IGZvbnQ6IGJvbGQgMjBweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5uLXN1YiAgICAgIHsgZm9udDogMTZweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5uLXRpdGxlLWx0IHsgZm9udDogYm9sZCAyMHB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNGRkY7IH0KICAgICAgLm4tc3ViLWx0ICAgeyBmb250OiAxNnB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNGRkY7IH0KICAgICAgLmVsYWJlbCAgICAgeyBmb250OiAxOHB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMwMDA7IH0KICAgICAgLmxlZyAgICAgICAgeyBmb250OiAxNXB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzAwMDsgfQogICAgICAubGJnICAgICAgICB7IGZpbGw6ICNGRkY7IGZpbGwtb3BhY2l0eTogMC45Mjsgc3Ryb2tlOiBub25lOyB9CiAgICAgIC5tb25leSB7IGZpbGw6ICNGRkY7IHN0cm9rZTogIzAwMDsgc3Ryb2tlLXdpZHRoOiAyOyB9CiAgICAgIC5jaXZpbCB7IGZpbGw6IHVybCgjc3RyaXBlcyk7IHN0cm9rZTogIzU1NTsgc3Ryb2tlLXdpZHRoOiAyOyB9CiAgICAgIC5lbnYgICB7IGZpbGw6ICM2NjY7IHN0cm9rZTogI0ZGRjsgc3Ryb2tlLXdpZHRoOiAyOyB9CiAgICAgIC5hcnJvdyAgIHsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IGZpbGw6IG5vbmU7IG1hcmtlci1lbmQ6IHVybCgjYXJyb3doZWFkKTsgfQogICAgICAuYXJyb3ctZCB7IHN0cm9rZTogIzAwMDsgc3Ryb2tlLXdpZHRoOiAyOyBmaWxsOiBub25lOyBzdHJva2UtZGFzaGFycmF5OiA4LDY7IG1hcmtlci1lbmQ6IHVybCgjYXJyb3doZWFkKTsgfQogICAgPC9zdHlsZT4KICAgIDxtYXJrZXIgaWQ9ImFycm93aGVhZCIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjEwIiByZWZZPSIzLjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIwIDAsIDEwIDMuNSwgMCA3IiBmaWxsPSIjMDAwIiAvPjwvbWFya2VyPgogICAgPHBhdHRlcm4gaWQ9InN0cmlwZXMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPgogICAgICA8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjRThFOEU4IiAvPjxsaW5lIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSI4IiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIgLz48L3BhdHRlcm4+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4ODAiIGhlaWdodD0iNDcwIiBmaWxsPSIjRkZGIiAvPgoKICA8ZyBpZD0iZWRnZXMiPgogICAgPCEtLSB3YXRjaGRvZ3MgLT4gZGlzY2xvc3VyZSAtLT4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSAxOTAsMTI0IEwgMzU1LDE5MCIgLz4KICAgIDwhLS0gYXVkaXQgLT4gZGlzY2xvc3VyZSAtLT4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSA2OTAsMTI0IEwgNTI1LDE5MCIgLz4KICAgIDwhLS0gYXVkaXQgLT4gZW5mb3JjZW1lbnQgKGFsb25lKSAtLT4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSA3MjUsMTMyIEwgNjY1LDI2NiIgLz4KICAgIDwhLS0gZGlzY2xvc3VyZSAtPiB0cnVzdCAtLT4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSAzNTAsMjU0IEwgMjM1LDMzMCIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjIyOCIgeT0iMjcwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjI3IiAvPgogICAgPHRleHQgY2xhc3M9ImVsYWJlbCIgeD0iMzAwIiB5PSIyODkiPtGJ0L4g0LHQsNGH0LjRgtGMINCz0YDQvtC80LDQtNGB0YzQutGW0YHRgtGMPC90ZXh0PgogICAgPCEtLSBlbmZvcmNlbWVudCAtPiByaXNrIC0tPgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDY0NSwyOTggTCA2MDAsMzM4IiAvPgogICAgPHJlY3QgY2xhc3M9ImxiZyIgeD0iNDg2IiB5PSIyOTYiIHdpZHRoPSIxODgiIGhlaWdodD0iMjciIC8+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSI1ODAiIHk9IjMxNSI+0YDQuNC30LjQuiDQtNC70Y8g0L/QvtGB0LDQtNC+0LLRhtGW0LI8L3RleHQ+CiAgICA8IS0tIHBhdHJvbnMgZGFzaGVkOiBmZWVsIGRpc2Nsb3N1cmUsIG5vdCBlbmZvcmNlbWVudCAtLT4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdy1kIiBkPSJNIDQzMCwyNTQgTCA0MzAsMzM4IiAvPgogICAgCiAgPC9nPgoKICA8ZyBpZD0ibm9kZXMiPgogICAgPGc+PHJlY3QgY2xhc3M9ImNpdmlsIiB4PSI0MCIgeT0iNjAiIHdpZHRoPSIzMDAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZSIgeD0iMTkwIiB5PSI4OCI+0JPRgNC+0LzQsNC00YHRjNC60ZYg0L3QsNCz0LvRj9C00LDRh9GWPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWIiIHg9IjE5MCIgeT0iMTEwIj7QstC40LrRgNC40LLQsNGO0YLRjCwg0LDQu9C1INC90LUg0LDRgNC10YjRgtC+0LLRg9GO0YLRjDwvdGV4dD48L2c+CiAgICA8Zz48cmVjdCBjbGFzcz0iZW52IiB4PSI1NjAiIHk9IjYwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjY0IiByeD0iNiIgLz4KICAgICAgPHRleHQgY2xhc3M9Im4tdGl0bGUtbHQiIHg9IjY5MCIgeT0iODgiPtCU0LXRgNC20LDQstC90LjQuSDQsNGD0LTQuNGCPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWItbHQiIHg9IjY5MCIgeT0iMTEwIj7QstC40LrRgNC40LLQsNGUINC5INCw0YDQtdGI0YLQvtCy0YPRlDwvdGV4dD48L2c+CiAgICA8Zz48cmVjdCBjbGFzcz0ibW9uZXkiIHg9IjM0MCIgeT0iMTkwIiB3aWR0aD0iMTg1IiBoZWlnaHQ9IjY0IiByeD0iNiIgLz4KICAgICAgPHRleHQgY2xhc3M9Im4tdGl0bGUiIHg9IjQzMiIgeT0iMjE4Ij7QoNC+0LfQutGA0LjRgtGC0Y88L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXN1YiIgeD0iNDMyIiB5PSIyNDAiPtC60LDQvdCw0LsgMTog0LLQuNC00LjQvNGW0YHRgtGMPC90ZXh0PjwvZz4KICAgIDxnPjxyZWN0IGNsYXNzPSJlbnYiIHg9IjU1NSIgeT0iMjM0IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjY0IiByeD0iNiIgLz4KICAgICAgPHRleHQgY2xhc3M9Im4tdGl0bGUtbHQiIHg9IjY1NSIgeT0iMjYyIj7Qn9GA0LjQvNGD0YE8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXN1Yi1sdCIgeD0iNjU1IiB5PSIyODQiPtC60LDQvdCw0LsgMjog0YPRgdGD0L3QtdC90L3RjzwvdGV4dD48L2c+CiAgICA8Zz48cmVjdCBjbGFzcz0iY2l2aWwiIHg9IjYwIiB5PSIzMzAiIHdpZHRoPSIyOTAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZSIgeD0iMjA1IiB5PSIzNTgiPtCh0YPRgdC/0ZbQu9GM0L3QsCDQtNC+0LLRltGA0LA8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXN1YiIgeD0iMjA1IiB5PSIzODAiPtC/0LDQtNCw0ZQsINC60L7Qu9C4INC60L7RgNGD0L/RhtGW0Zcg0LLQuNC00L3QviDQsdGW0LvRjNGI0LU8L3RleHQ+PC9nPgogICAgPGc+PHJlY3QgY2xhc3M9Im1vbmV5IiB4PSI0MzAiIHk9IjMzOCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI2NCIgcng9IjYiIC8+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXRpdGxlIiB4PSI1ODAiIHk9IjM2NiI+0J7RhtGW0L3QutCwINGA0LjQt9C40LrRgyDQv9C+0YHQsNC00L7QstGG0Y/QvNC4PC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWIiIHg9IjU4MCIgeT0iMzg4Ij7QvdCwINC/0LDRgtGA0L7QvdGW0LIg0LLQv9C70LjQstCw0ZQg0LvQuNGI0LUg0LrQsNC90LDQuyAxPC90ZXh0PjwvZz4KICA8L2c+CgogIDxnIGlkPSJsZWdlbmQiPgogICAgPHRleHQgY2xhc3M9ImxlZyIgeD0iNDAiIHk9IjQzMCI+0LrQsNC90LDQu9C4INC80L7QttGD0YLRjCDQt9C80ZbQvdGO0LLQsNGC0LjRgdGPINC90LXQt9Cw0LvQtdC20L3Qvjog0YDQtdGE0L7RgNC80LAg0L/RgNC+0LfQvtGA0L7RgdGC0ZYg0L/QvtGB0LjQu9GO0ZQg0YDQvtC30LrRgNC40YLRgtGPLCDQsNC70LUg0L3QtSDQv9GA0LjQvNGD0YEg4oCUPC90ZXh0PgogICAgPHRleHQgY2xhc3M9ImxlZyIgeD0iNDAiIHk9IjQ1MiI+0YHRg9GB0L/RltC70YzRgdGC0LLQviDQsdCw0YfQuNGC0Ywg0LHRltC70YzRiNC1LCDQsNC70LUg0L/QvtC60LDRgNCw0L3RjCDQvdC1INCx0ZbQu9GM0YjQsNGUOyDQtNC+0LLRltGA0LAg0L/QsNC00LDRlCwg0LAg0LfQsNGF0L7Qv9C70LXQvdC90Y8g0YDQtdGB0YPRgNGB0ZbQsiDRgtGA0LjQstCw0ZQ8L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" class="diagram" alt="Рисунок 2. Два канали нагляду. Розкриття — те, що може бачити громадськість, — забезпечують спільно наглядачі й аудит, і воно впливає на суспільну довіру. Примус — здатність викрити й усунути посадовця — забезпечує лише аудит, і саме він формує ризик для посадовців." />
+<figcaption aria-hidden="true">Рисунок 2. Два канали нагляду. Розкриття
+— те, що може бачити громадськість, — забезпечують спільно наглядачі й
+аудит, і воно впливає на суспільну довіру. Примус — здатність викрити й
+усунути посадовця — забезпечує лише аудит, і саме він формує ризик для
+посадовців.</figcaption>
+</figure>
+<p>Найважливіше структурне рішення моделі полягає в тому, що нагляд
+здійснюється двома окремими каналами. Вони виконують різні функції, і
+політичне рішення може вплинути на один канал, не змінивши іншого.</p>
+<p>Перший канал — розкриття: яка частина дій посадовців стає видимою для
+громадськості. Його спільно забезпечують громадські наглядачі та
+державний аудит. Розкриття впливає на суспільну довіру: що більше
+корупції бачить суспільство, то менше воно довіряє, а це, своєю чергою,
+змінює поведінку громадян і наглядачів. Другий канал — примус: здатність
+викрити посадовця на гарячому й покарати його. Цей канал забезпечує лише
+державний аудит. Громадський наглядач може оприлюднити корупцію, але
+усунути посадовця може лише аудит. У граматиці інститутів це і є
+різниця між правилом і нормою: саме санкція, компонент «інакше»,
+робить припис правилом (Crawford &amp; Ostrom, 1995). Модель тримає
+два канали окремо, щоб правило без санкції було режимом, який можна
+відтворити, а не визначенням, яке треба обстоювати.</p>
+<p>Розмежування каналів дає змогу ставити точні питання про прозорість.
+Реформа може посилити розкриття, не посиливши примусу: суспільство
+бачить більше, але кількість покарань не зростає. Модель показує
+можливий наслідок — падіння довіри за незмінного масштабу захоплення
+ресурсів. Аудит охоплює змінний набір контрольованих вузлів і
+зосереджується там, де корупцію було викрито нещодавно. Тому примус
+розподіляється нерівномірно й спрямовується за сигналом. Розкриття
+впливає на патронів, але звичайний примус — ні, оскільки їх не можна
+застати на гарячому. Так модель відтворює повсякденну безкарність
+верхнього ярусу. Те, чи може кампанія охопити патронів, задається
+окремим важелем.</p>
+<h2 id="посадовці-й-корупційний-обмін">Посадовці й корупційний
+обмін</h2>
+<p>Осердям моделі є рішення, яке активний клієнт ухвалює на кожному
+такті: чи захоплювати ресурси й через кого проводити обмін. Він
+зіставляє очікувану вигоду з ризиком викриття з урахуванням поточного
+рівня обережності мережі. Для корупційної дії посадовцеві потрібен
+придатний зв’язок співучасті. Якщо дія успішна, патрон отримує частку, а
+схильність посадовця до порушень дещо зростає. Якщо посадовця
+викривають, ця схильність зменшується; він може виказати партнера й
+розірвати зв’язок. Якщо втрати достатньо великі, посадовець стає
+розореним: його позбавляють накопичених коштів і зв’язків та повертають
+у резерв. Цей механізм важливий не лише сам по собі, оскільки кампанія
+руйнування застосовує його і для цілеспрямованих вилучень. Повну
+послідовність рішення показано на рисунку 3.</p>
+<figure>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTAxMCIgdmlld0JveD0iMCAwIDkwMCAxMDEwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLm5vZGUtbGFiZWwgeyBmb250LWZhbWlseTogJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgZm9udC1zaXplOiAyMHB4OyBmb250LXdlaWdodDogNzAwOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5kZXRhaWwgeyBmb250LWZhbWlseTogJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgZm9udC1zaXplOiAxNXB4OyBmaWxsOiAjMDAwOyB9CiAgICAgIC5lZGdlIHsgZm9udC1mYW1pbHk6ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IGZvbnQtc2l6ZTogMThweDsgZmlsbDogIzAwMDsgfQogICAgICAuYm94LW1vbmV5IHsgZmlsbDogI0ZGRjsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmZyYW1lLWRhc2hlZCB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzMzMzsgc3Ryb2tlLXdpZHRoOiAyOyBzdHJva2UtZGFzaGFycmF5OiAxNCwxNDsgfQogICAgICAuYXJyb3cgeyBmaWxsOiBub25lOyBzdHJva2U6ICMwMDA7IHN0cm9rZS13aWR0aDogMjsgbWFya2VyLWVuZDogdXJsKCNhcnJvd2hlYWQpOyB9CiAgICAgIC5hcnJvdy1kYXNoZWQgeyBmaWxsOiBub25lOyBzdHJva2U6ICMwMDA7IHN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogOCw2OyBtYXJrZXItZW5kOiB1cmwoI2Fycm93aGVhZCk7IH0KICAgIDwvc3R5bGU+CiAgICA8bWFya2VyIGlkPSJhcnJvd2hlYWQiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSIxMCIgcmVmWT0iMy41IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiMwMDAiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI0ZGRiIgLz4KCiAgPCEtLSBzdGFydCAtLT4KICA8ZyBpZD0ic3RhcnQtbm9kZSI+CiAgICA8ZWxsaXBzZSBjeD0iMzMwIiBjeT0iNTIiIHJ4PSIxODUiIHJ5PSIzNiIgY2xhc3M9ImJveC1tb25leSIgLz4KICAgIDx0ZXh0IHg9IjMzMCIgeT0iNDciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLWxhYmVsIj4KICAgICAgPHRzcGFuIHg9IjMzMCIgZHk9IjAiPtCQ0LrRgtC40LLQvdC40Lkg0L/QvtGB0LDQtNC+0LLQtdGG0Ywt0LrQu9GW0ZTQvdGCLDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIzMzAiIGR5PSIyMiI+0L3QsCDQutC+0LbQvdC+0LzRgyDRgtCw0LrRgtGWPC90c3Bhbj4KICAgIDwvdGV4dD4KICAgIDx0ZXh0IHg9IjcwMCIgeT0iMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJkZXRhaWwiPgogICAgICA8dHNwYW4geD0iNzAwIiBkeT0iMCI+0YbRltC70YwgPSDQvdCw0LnQstC40LPRltC00L3RltGI0LjQuSDQtNC+0YHRgtGD0L/QvdC40Lkg0LLRg9C30L7Quzs8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNzAwIiBkeT0iMTgiPtC30LAg0LLQuNGB0L7QutC+0Zcg0LHQtdC30L/QtdC60L7QstC+0Zcg0L/QvtC30LjRhtGW0Zc8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNzAwIiBkeT0iMTgiPtC60L7QvdGC0YDQvtC70YzQvtCy0LDQvdGWINCy0YPQt9C70Lgg0L7QsdC40YDQsNGO0YLRjCDRgNGW0LTRiNC1PC90c3Bhbj4KICAgIDwvdGV4dD4KICA8L2c+CiAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDMzMCw4OCBMIDMzMCwxMTAiIC8+CgogIDwhLS0gRDE6IHVzYWJsZSB0aWUgLS0+CiAgPGcgaWQ9ImQxIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iMzMwIDExMCwgNTEwIDE4MCwgMzMwIDI1MCwgMTUwIDE4MCIgY2xhc3M9ImJveC1tb25leSIgLz4KICAgIDx0ZXh0IHg9IjMzMCIgeT0iMTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1sYWJlbCI+PHRzcGFuIHg9IjMzMCIgZHk9IjAiPkQxLjwvdHNwYW4+PC90ZXh0PgogICAgPHRleHQgeD0iMzMwIiB5PSIxODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJkZXRhaWwiPgogICAgICA8dHNwYW4geD0iMzMwIiBkeT0iMCI+0JfQsuKAmdGP0LfQvtC6INGB0L/RltCy0YPRh9Cw0YHRgtGWINC/0YDQuNC00LDRgtC90LjQuT88L3RzcGFuPgogICAgICA8dHNwYW4geD0iMzMwIiBkeT0iMTgiPihwZWVyLXRydXN0ICYjODgwNTsg0L/QvtGA0ZbQsyDQv9GA0LjQtNCw0YLQvdC+0YHRgtGWLDwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIzMzAiIGR5PSIxOCI+0LfQsNC00LDQvdC40Lkgc2VjdXJpdHktd2VpZ2h0KTwvdHNwYW4+CiAgICA8L3RleHQ+CiAgICA8cmVjdCB4PSI2NDAiIHk9IjE0NSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSI3MCIgcng9IjMiIGNsYXNzPSJib3gtbW9uZXkiIC8+CiAgICA8dGV4dCB4PSI3MjUiIHk9IjE4NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtbGFiZWwiPjx0c3BhbiB4PSI3MjUiIGR5PSIwIj7QndC1INC/0L7RgNGD0YjRg9Cy0LDRgtC4PC90c3Bhbj48L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gNTEwLDE4MCBMIDY0MCwxODAiIC8+CiAgICA8dGV4dCB4PSI1NjUiIHk9IjE3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UiPtC90ZY8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSAzMzAsMjUwIEwgMzMwLDI3OCIgLz4KICA8dGV4dCB4PSIzNDgiIHk9IjI3MiIgY2xhc3M9ImVkZ2UiPtGC0LDQujwvdGV4dD4KCiAgPCEtLSBEMjogYWN0IG9yIGNvbXBseSAtLT4KICA8ZyBpZD0iZDIiPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMzAgMjc4LCA1NDUgMzYzLCAzMzAgNDQ4LCAxMTUgMzYzIiBjbGFzcz0iYm94LW1vbmV5IiAvPgogICAgPHRleHQgeD0iMzMwIiB5PSIzMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLWxhYmVsIj48dHNwYW4geD0iMzMwIiBkeT0iMCI+RDIuPC90c3Bhbj48L3RleHQ+CiAgICA8dGV4dCB4PSIzMzAiIHk9IjM2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImRldGFpbCI+CiAgICAgIDx0c3BhbiB4PSIzMzAiIGR5PSIwIj5vcHBvcnR1bmlzbSAmIzIxNTsgZ2FpbiAmZ3Q7PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjMzMCIgZHk9IjE4Ij5jYXV0aW9uKHBvc3R1cmUpICYjMjE1OyBwZW5hbHR5ICYjMjE1OzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSIzMzAiIGR5PSIxOCI+ZGV0ZWN0aW9uLXJpc2s/PC90c3Bhbj4KICAgIDwvdGV4dD4KICAgIDx0ZXh0IHg9IjcxNSIgeT0iMjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iZGV0YWlsIj4KICAgICAgPHRzcGFuIHg9IjcxNSIgZHk9IjAiPmRldGVjdGlvbi1yaXNrINC30YDQvtGB0YLQsNGUINC30LAg0L/QvtGB0LjQu9C10L3QvdGPPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjcxNSIgZHk9IjE4Ij7Qv9GA0LjQvNGD0YHRgyDQuSDQt9C80LXQvdGI0YPRlNGC0YzRgdGPINC30LAg0LvQvtC60LDQu9GM0L3QvtGXPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjcxNSIgZHk9IjE4Ij7QutC+0YDRg9C/0YbRltGXINGC0LAg0LfQsNGF0LjRgdGC0YMg0L/QsNGC0YDQvtC90LA8L3RzcGFuPgogICAgPC90ZXh0PgogICAgPHJlY3QgeD0iNjQwIiB5PSIzMjgiIHdpZHRoPSIxNzAiIGhlaWdodD0iNzAiIHJ4PSIzIiBjbGFzcz0iYm94LW1vbmV5IiAvPgogICAgPHRleHQgeD0iNzI1IiB5PSIzNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLWxhYmVsIj48dHNwYW4geD0iNzI1IiBkeT0iMCI+0J3QtSDQv9C+0YDRg9GI0YPQstCw0YLQuDwvdHNwYW4+PC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDU0NSwzNjMgTCA2NDAsMzYzIiAvPgogICAgPHRleHQgeD0iNTg1IiB5PSIzNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJlZGdlIj7QvdGWPC90ZXh0PgogIDwvZz4KICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gMzMwLDQ0OCBMIDMzMCw0NzgiIC8+CiAgPHRleHQgeD0iMzQ4IiB5PSI0NzIiIGNsYXNzPSJlZGdlIj7RgtCw0Lo8L3RleHQ+CgogIDwhLS0gYWN0IC0tPgogIDxnIGlkPSJjYXB0dXJlIj4KICAgIDxyZWN0IHg9IjE3MCIgeT0iNDc4IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjcwIiByeD0iMyIgY2xhc3M9ImJveC1tb25leSIgLz4KICAgIDx0ZXh0IHg9IjMzMCIgeT0iNTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1sYWJlbCI+CiAgICAgIDx0c3BhbiB4PSIzMzAiIGR5PSIwIj7Ql9Cw0YXQvtC/0LjRgtC4INC60L7RiNGC0Lgg0YfQtdGA0LXQtyDQt9Cy4oCZ0Y/Qt9C+0Lo8L3RzcGFuPgogICAgPC90ZXh0PgogIDwvZz4KICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gMzMwLDU0OCBMIDMzMCw1NzYiIC8+CgogIDwhLS0gRDM6IGNhdWdodCAtLT4KICA8ZyBpZD0iZDMiPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMzAgNTc2LCA1MDUgNjQ0LCAzMzAgNzEyLCAxNTUgNjQ0IiBjbGFzcz0iYm94LW1vbmV5IiAvPgogICAgPHRleHQgeD0iMzMwIiB5PSI2MjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLWxhYmVsIj48dHNwYW4geD0iMzMwIiBkeT0iMCI+RDMuPC90c3Bhbj48L3RleHQ+CiAgICA8dGV4dCB4PSIzMzAiIHk9IjY1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImRldGFpbCI+CiAgICAgIDx0c3BhbiB4PSIzMzAiIGR5PSIwIj7Qn9C+0YHQsNC00L7QstGG0Y8g0YHQv9GW0LnQvNCw0L3QviDQvdCwINCz0LDRgNGP0YfQvtC80YM/PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjMzMCIgZHk9IjE4Ij4o0LDRg9C00LjRgiDQvdCwINC60L7QvdGC0YDQvtC70YzQvtCy0LDQvdC+0LzRgyDQstGD0LfQu9GWKTwvdHNwYW4+CiAgICA8L3RleHQ+CiAgICA8cmVjdCB4PSI1NTUiIHk9IjU5NiIgd2lkdGg9IjMxNSIgaGVpZ2h0PSI5OCIgcng9IjMiIGNsYXNzPSJib3gtbW9uZXkiIC8+CiAgICA8dGV4dCB4PSI3MTIiIHk9IjYyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtbGFiZWwiPgogICAgICA8dHNwYW4geD0iNzEyIiBkeT0iMCI+0KPRgdC/0ZbRhTogb3Bwb3J0dW5pc20gJiM4NTkzOzwvdHNwYW4+CiAgICA8L3RleHQ+CiAgICA8dGV4dCB4PSI3MTIiIHk9IjY1NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImRldGFpbCI+CiAgICAgIDx0c3BhbiB4PSI3MTIiIGR5PSIwIj7QstC40LrQvtGA0LjRgdGC0LDQvdC40Lkg0LfQsuKAmdGP0LfQvtC6INC80ZbRhtC90ZbRlDsg0L/QsNGC0YDQvtC9PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjcxMiIgZHk9IjE4Ij7QvtGC0YDQuNC80YPRlCDRgdCy0L7RjiDRh9Cw0YHRgtC60YMg0LrQvtGI0YLRltCyINGP0Log0LLRltC00LrQsNGCPC90c3Bhbj4KICAgIDwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSA1MDUsNjQ0IEwgNTU1LDY0NCIgLz4KICAgIDx0ZXh0IHg9IjUyOCIgeT0iNjM2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iZWRnZSI+0L3RljwvdGV4dD4KICA8L2c+CiAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDMzMCw3MTIgTCAzMzAsNzQyIiAvPgogIDx0ZXh0IHg9IjM0OCIgeT0iNzM2IiBjbGFzcz0iZWRnZSI+0YLQsNC6PC90ZXh0PgoKICA8IS0tIEQ0OiBzb2x2ZW50IC0tPgogIDxnIGlkPSJkNCI+CiAgICA8cG9seWdvbiBwb2ludHM9IjMzMCA3NDIsIDUwNSA4MTAsIDMzMCA4NzgsIDE1NSA4MTAiIGNsYXNzPSJib3gtbW9uZXkiIC8+CiAgICA8dGV4dCB4PSIzMzAiIHk9Ijc5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtbGFiZWwiPjx0c3BhbiB4PSIzMzAiIGR5PSIwIj5ENC48L3RzcGFuPjwvdGV4dD4KICAgIDx0ZXh0IHg9IjMzMCIgeT0iODE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iZGV0YWlsIj4KICAgICAgPHRzcGFuIHg9IjMzMCIgZHk9IjAiPtCn0Lgg0LvQuNGI0LjQstGB0Y8g0L/Qu9Cw0YLQvtGB0L/RgNC+0LzQvtC20L3QuNC8PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjMzMCIgZHk9IjE4Ij7Qv9GW0YHQu9GPINGI0YLRgNCw0YTRgz88L3RzcGFuPgogICAgPC90ZXh0PgogICAgPHRleHQgeD0iNzAwIiB5PSI3NDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJkZXRhaWwiPgogICAgICA8dHNwYW4geD0iNzAwIiBkeT0iMCI+0LLQuNC60YDQuNGC0YLRjzogb3Bwb3J0dW5pc20gJiM4NTk1Oywg0YjRgtGA0LDRhCDRgdC/0LvQsNGH0LXQvdC+OzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI3MDAiIGR5PSIxOCI+0LzQvtC20LUg0LLQuNC60LDQt9Cw0YLQuCDQv9Cw0YDRgtC90LXRgNCwICjQt9Cy4oCZ0Y/Qt9C+0Log0YDQvtC30ZbRgNCy0LDQvdC+KTwvdHNwYW4+CiAgICA8L3RleHQ+CiAgPC9nPgoKICA8IS0tIG91dGNvbWVzIC0tPgogIDxnIGlkPSJvdXRjb21lcyI+CiAgICA8cmVjdCB4PSI2MCIgeT0iOTE1IiB3aWR0aD0iMzMwIiBoZWlnaHQ9Ijc1IiByeD0iMyIgY2xhc3M9ImJveC1tb25leSIgLz4KICAgIDx0ZXh0IHg9IjIyNSIgeT0iOTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1sYWJlbCI+CiAgICAgIDx0c3BhbiB4PSIyMjUiIGR5PSIwIj7QoNC+0LfQvtGA0LXQvdC40LkgJiM4NTk0OyDRgNC10LfQtdGA0LI8L3RzcGFuPgogICAgPC90ZXh0PgogICAgPHRleHQgeD0iMjI1IiB5PSI5NjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJkZXRhaWwiPgogICAgICA8dHNwYW4geD0iMjI1IiBkeT0iMCI+0L/QvtC30LHQsNCy0LvQtdC90LjQuSDQsdCw0LPQsNGC0YHRgtCy0LAg0ZYg0LfQsuKAmdGP0LfQutGW0LI7PC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjIyNSIgZHk9IjE2Ij7QutCw0LzQv9Cw0L3RltGPINC30LDRgdGC0L7RgdC+0LLRg9GUINGG0LXQuSDRgdCw0LzQuNC5INC80LXRhdCw0L3RltC30Lw8L3RzcGFuPgogICAgPC90ZXh0PgogICAgPHJlY3QgeD0iNDcwIiB5PSI5MTUiIHdpZHRoPSIyNzAiIGhlaWdodD0iNzUiIHJ4PSIzIiBjbGFzcz0iYm94LW1vbmV5IiAvPgogICAgPHRleHQgeD0iNjA1IiB5PSI5NDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLWxhYmVsIj4KICAgICAgPHRzcGFuIHg9IjYwNSIgZHk9IjAiPtCX0LDQu9C40YjQsNGU0YLRjNGB0Y8g0LDQutGC0LjQstC90LjQvDwvdHNwYW4+CiAgICA8L3RleHQ+CiAgICA8dGV4dCB4PSI2MDUiIHk9Ijk2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImRldGFpbCI+CiAgICAgIDx0c3BhbiB4PSI2MDUiIGR5PSIwIj7RgdGC0LDRlCDQvtCx0LXRgNC10LbQvdGW0YjQuNC8INGWINC80LXQvdGIPC90c3Bhbj4KICAgICAgPHRzcGFuIHg9IjYwNSIgZHk9IjE2Ij7RgdGF0LjQu9GM0L3QuNC8INC00L4g0L/QvtGA0YPRiNC10L3RjDwvdHNwYW4+CiAgICA8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gMjY1LDg2OCBMIDIyOCw5MTUiIC8+CiAgICA8dGV4dCB4PSIyMjIiIHk9Ijg5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UiPtC90ZY8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gNDAwLDg2OCBMIDU2MCw5MTUiIC8+CiAgICA8dGV4dCB4PSI1MDAiIHk9Ijg5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UiPtGC0LDQujwvdGV4dD4KICA8L2c+CgogIDwhLS0gcG9zdHVyZSBmZWVkYmFjayAobmV0d29yayBsZXZlbCkgLS0+CiAgPGcgaWQ9ImZlZWRiYWNrIj4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdy1kYXNoZWQiIGQ9Ik0gNzcwLDU5NiBDIDgwMCw0NzAgNjQwLDQxMCA1NTIsMzY4IiAvPgogICAgPHJlY3QgeD0iNjQwIiB5PSI0NzUiIHdpZHRoPSIxNTAiIGhlaWdodD0iNjYiIGZpbGw9IiNGRkYiIC8+CiAgICA8dGV4dCB4PSI3MTUiIHk9IjQ5MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImRldGFpbCI+CiAgICAgIDx0c3BhbiB4PSI3MTUiIGR5PSIwIj7QsdC10LfQutCw0YDQvdC40Lkg0L7QsdC80ZbQvTo8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNzE1IiBkeT0iMTgiPtC/0L7Qt9C40YbRltGPICYjODU5NTs8L3RzcGFuPgogICAgICA8dHNwYW4geD0iNzE1IiBkeT0iMTgiPijQsdC10LfQutCw0YDQvdGW0YHRgtGMKTwvdHNwYW4+CiAgICA8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ctZGFzaGVkIiBkPSJNIDE1NSw4MTAgQyA2MCw2NjAgNjAsNDcwIDEwOCwzNzIiIC8+CiAgICA8cmVjdCB4PSIxMCIgeT0iNTQ1IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjY2IiBmaWxsPSIjRkZGIiAvPgogICAgPHRleHQgeD0iODUiIHk9IjU2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImRldGFpbCI+CiAgICAgIDx0c3BhbiB4PSI4NSIgZHk9IjAiPtC60L7QttC90LUg0LLQuNC60YDQuNGC0YLRjzo8L3RzcGFuPgogICAgICA8dHNwYW4geD0iODUiIGR5PSIxOCI+0L/QvtC30LjRhtGW0Y8gJiM4NTkzOzwvdHNwYW4+CiAgICAgIDx0c3BhbiB4PSI4NSIgZHk9IjE4Ij4o0L/RgNCw0LLQvtC+0YXQvtGA0L7QvdC90LjQuSDRgtC40YHQuik8L3RzcGFuPgogICAgPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" class="diagram" alt="Рисунок 3. Рішення клієнта на кожному такті. Дві умови — наявність придатного зв’язку й результат розрахунку «вигода проти ризику» — передують корупційній дії. Успіх або викриття впливають не лише на посадовця, а й, як показують пунктирні лінії, на безпекову позицію мережі." />
+<figcaption aria-hidden="true">Рисунок 3. Рішення клієнта на кожному
+такті. Дві умови — наявність придатного зв’язку й результат розрахунку
+«вигода проти ризику» — передують корупційній дії. Успіх або викриття
+впливають не лише на посадовця, а й, як показують пунктирні лінії, на
+безпекову позицію мережі.</figcaption>
+</figure>
+<p>Більшу частину динаміки моделі визначають два механізми. Їх описано
+докладно, оскільки обидва поняття запропоновано в цьому дослідженні.</p>
+<p>Перший — <strong>безпекова позиція</strong> мережі: єдиний змінний
+стан усієї мережі, який відображає її поточне місце на шкалі компромісу
+між ефективністю та безпекою прихованої організації (Morselli, Giguère,
+&amp; Petit, 2007). Позиція одночасно визначає, наскільки посадовці
+уникають контрольованих вузлів під час вибору цілей, наскільки вибірково
+ставляться до партнерів і — найважливіше — якої мінімальної міцності має
+досягти зв’язок, щоб через нього відбувався обмін. Безпекова позиція не
+є параметром, який дослідник довільно змінює протягом прогону: інтерфейс
+задає лише її початкове значення. Надалі вона формується внаслідок
+навчання мережі. Кожне вилучення і кожне звичайне викриття підвищують
+її, посилюючи правоохоронний тиск. Знижує позицію лише безпосередній
+досвід безкарності — корупційні обміни, за які нікого не покарано і які
+показують мережі, що середовище не становить загрози. Цей цикл показано
+на рисунку 4.</p>
+<figure>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4ODAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSIwIDAgODgwIDU2MCI+CiAgPGRlZnM+CiAgICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgogICAgICAubi10aXRsZSAgICB7IGZvbnQ6IGJvbGQgMjBweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5uLXN1YiAgICAgIHsgZm9udDogMTZweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5uLXRpdGxlLWx0IHsgZm9udDogYm9sZCAyMHB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNGRkY7IH0KICAgICAgLm4tc3ViLWx0ICAgeyBmb250OiAxNnB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNGRkY7IH0KICAgICAgLmVsYWJlbCAgICAgeyBmb250OiAxOHB4ICdUaW1lcyBOZXcgUm9tYW4nLCBUaW1lcywgc2VyaWY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMwMDA7IH0KICAgICAgLmVsYWJlbC1iICAgeyBmb250OiBib2xkIDE4cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogIzAwMDsgfQogICAgICAubGVnICAgICAgICB7IGZvbnQ6IDE1cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IHN0YXJ0OyBmaWxsOiAjMDAwOyB9CiAgICAgIC5sYmcgICAgICAgIHsgZmlsbDogI0ZGRjsgZmlsbC1vcGFjaXR5OiAwLjkyOyBzdHJva2U6IG5vbmU7IH0KICAgICAgLm1vbmV5IHsgZmlsbDogI0ZGRjsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmNpdmlsIHsgZmlsbDogdXJsKCNzdHJpcGVzKTsgc3Ryb2tlOiAjNTU1OyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmVudiAgIHsgZmlsbDogIzY2Njsgc3Ryb2tlOiAjRkZGOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLmFycm93ICAgeyBzdHJva2U6ICMwMDA7IHN0cm9rZS13aWR0aDogMjsgZmlsbDogbm9uZTsgbWFya2VyLWVuZDogdXJsKCNhcnJvd2hlYWQpOyB9CiAgICAgIC5hcnJvdy1kIHsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IGZpbGw6IG5vbmU7IHN0cm9rZS1kYXNoYXJyYXk6IDgsNjsgbWFya2VyLWVuZDogdXJsKCNhcnJvd2hlYWQpOyB9CiAgICA8L3N0eWxlPgogICAgPG1hcmtlciBpZD0iYXJyb3doZWFkIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMTAiIHJlZlk9IjMuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiMwMDAiIC8+PC9tYXJrZXI+CiAgICA8cGF0dGVybiBpZD0ic3RyaXBlcyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+CiAgICAgIDxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNFOEU4RTgiIC8+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjgiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIiAvPjwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9Ijg4MCIgaGVpZ2h0PSI1NjAiIGZpbGw9IiNGRkYiIC8+CgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSDQoNCV0JHQoNCQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAtLT4KICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDxnIGlkPSJlZGdlcyI+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gMjMwLDE1MiBMIDM2MywyNTAiIC8+CiAgICA8cmVjdCBjbGFzcz0ibGJnIiB4PSIxOTYiIHk9IjE3NiIgd2lkdGg9IjE3NiIgaGVpZ2h0PSI0OCIgLz4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwtYiIgeD0iMjg0IiB5PSIxOTQiPtC/0YDQsNCy0L7QvtGF0L7RgNC+0L3QvdC40Lkg0YLQuNGB0Lo8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSIyODQiIHk9IjIxNiI+0L/RltC00LLQuNGJ0YPRlCDQv9C+0LfQuNGG0ZbRjjwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSA2NTAsMTUyIEwgNTE3LDI1MCIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjUxMiIgeT0iMTc2IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQ4IiAvPgogICAgPHRleHQgY2xhc3M9ImVsYWJlbC1iIiB4PSI2MDgiIHk9IjE5NCI+0LTQvtGB0LLRltC0INCx0LXQt9C60LDRgNC90L7RgdGC0ZY8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSI2MDgiIHk9IjIxNiI+0LfQvdC40LbRg9GUINC/0L7Qt9C40YbRltGOPC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImFycm93IiBkPSJNIDQ0MCwzMTggTCA0NDAsMzkyIiAvPgogICAgPHJlY3QgY2xhc3M9ImxiZyIgeD0iNDQ3IiB5PSIzMzgiIHdpZHRoPSIzMTYiIGhlaWdodD0iNDgiIC8+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSI2MDUiIHk9IjM1NiI+0LLQuNC30L3QsNGH0LDRlCDQv9C+0YDRltCzINC/0YDQuNC00LDRgtC90L7RgdGC0ZYg0LfQsuKAmdGP0LfQutGDLDwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjYwNSIgeT0iMzc4Ij7QstC40LHRltGAINGG0ZbQu9GWINC5INC/0LDRgNGC0L3QtdGA0LA8L3RleHQ+CiAgICA8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0gNzAwLDQzMiBMIDcyMCwxNjQiIC8+CiAgICA8cmVjdCBjbGFzcz0ibGJnIiB4PSI2MjgiIHk9IjI4NiIgd2lkdGg9IjE5NCIgaGVpZ2h0PSI0OCIgLz4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjcyNSIgeT0iMzA0Ij7QutC+0YDRg9C/0YbRltC50L3RliDQtNGW0ZcsINGJ0L48L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSI3MjUiIHk9IjMyNiI+0LvQuNGI0LjQu9C40YHRjyDQsdC10LfQutCw0YDQvdC40LzQuDwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTSAxODAsNDMyIEwgMTYwLDE2NCIgLz4KICAgIDxyZWN0IGNsYXNzPSJsYmciIHg9IjU4IiB5PSIyODYiIHdpZHRoPSIxNzQiIGhlaWdodD0iNDgiIC8+CiAgICA8dGV4dCBjbGFzcz0iZWxhYmVsIiB4PSIxNDUiIHk9IjMwNCI+0LLQuNC70YPRh9C10L3QvdGPINGC0LAg0LfQstC40YfQsNC50L3RljwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjE0NSIgeT0iMzI2Ij7QstC40LrRgNC40YLRgtGPPC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImFycm93LWQiIGQ9Ik0gNTYwLDQ3MCBMIDMyMCw0NzAiIC8+CiAgICA8cmVjdCBjbGFzcz0ibGJnIiB4PSIzMzYiIHk9IjQ4NiIgd2lkdGg9IjI0OCIgaGVpZ2h0PSIyNyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJlbGFiZWwiIHg9IjQ2MCIgeT0iNTA1Ij7Qt9Cw0LLQvNC40YDQsNC90L3RjyDQvdC1INC00LDRlCDQtNC+0YHQstGW0LTRgyDQsdC10LfQutCw0YDQvdC+0YHRgtGWPC90ZXh0PgogIDwvZz4KCiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8IS0tINCS0KPQl9Cb0JggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC0tPgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPGcgaWQ9Im5vZGVzIj4KICAgIDxnIGlkPSJub2RlLWVuZm9yY2UiPgogICAgICA8cmVjdCBjbGFzcz0iZW52IiB4PSI0MCIgeT0iODYiIHdpZHRoPSIyMzAiIGhlaWdodD0iNjQiIHJ4PSI2IiAvPgogICAgICA8dGV4dCBjbGFzcz0ibi10aXRsZS1sdCIgeD0iMTU1IiB5PSIxMTQiPtCf0YDQuNC80YPRgTwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9Im4tc3ViLWx0IiB4PSIxNTUiIHk9IjEzNiI+0LDRg9C00LjRgiDQstC40LrRgNC40LLQsNGUINC/0L7RgdCw0LTQvtCy0YbRltCyPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9Im5vZGUtaW1wdW5pdHkiPgogICAgICA8cmVjdCBjbGFzcz0iZW52IiB4PSI2MTAiIHk9Ijg2IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjY0IiByeD0iNiIgLz4KICAgICAgPHRleHQgY2xhc3M9Im4tdGl0bGUtbHQiIHg9IjcyNSIgeT0iMTE0Ij7QkdC10LfQutCw0YDQvdGW0YHRgtGMPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWItbHQiIHg9IjcyNSIgeT0iMTM2Ij7QtNGW0ZcsINGJ0L4g0LfQsNC70LjRiNC40LvQuNGB0Y8g0LHQtdC30LrQsNGA0L3QuNC80Lg8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0ibm9kZS1wb3N0dXJlIj4KICAgICAgPHJlY3QgY2xhc3M9Im1vbmV5IiB4PSIyOTAiIHk9IjI1NCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI2NCIgcng9IjYiIC8+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXRpdGxlIiB4PSI0NDAiIHk9IjI4MiI+0JHQtdC30L/QtdC60L7QstCwINC/0L7Qt9C40YbRltGPPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0ibi1zdWIiIHg9IjQ0MCIgeT0iMzA0Ij7QvNC10YDQtdC20LAg0L3QsNCy0YfQsNGU0YLRjNGB0Y87INC/0L7QstC30YPQvdC+0Log0LfQsNC00LDRlCDRgdGC0LDRgNGCPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9Im5vZGUtYmVoYXZpb3VyIj4KICAgICAgPHJlY3QgY2xhc3M9Im1vbmV5IiB4PSIyNTUiIHk9IjQwNCIgd2lkdGg9IjM3MCIgaGVpZ2h0PSI2NCIgcng9IjYiIC8+CiAgICAgIDx0ZXh0IGNsYXNzPSJuLXRpdGxlIiB4PSI0NDAiIHk9IjQzMiI+0J/QvtCy0LXQtNGW0L3QutCwINC80LXRgNC10LbRljwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9Im4tc3ViIiB4PSI0NDAiIHk9IjQ1NCI+0YPRgtCy0L7RgNC10L3QvdGPINC5INCy0LjQutC+0YDQuNGB0YLQsNC90L3RjyDQt9Cy4oCZ0Y/Qt9C60ZbQsjwvdGV4dD4KICAgIDwvZz4KICA8L2c+CgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSDQm9CV0JPQldCd0JTQkCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC0tPgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPGcgaWQ9ImxlZ2VuZCI+CiAgICA8cmVjdCBjbGFzcz0ibW9uZXkiIHg9IjQwIiB5PSI1MTIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOCIgcng9IjMiIC8+CiAgICA8dGV4dCBjbGFzcz0ibGVnIiB4PSI3NCIgeT0iNTI2Ij7QvNC10YDQtdC20LA8L3RleHQ+CiAgICA8cmVjdCBjbGFzcz0iZW52IiB4PSIyMDAiIHk9IjUxMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE4IiByeD0iMyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJsZWciIHg9IjIzNCIgeT0iNTI2Ij7RgdC10YDQtdC00L7QstC40YnQtSDQv9GA0LjQvNGD0YHRgzwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJsZWciIHg9IjQwIiB5PSI1NTAiPtC30LAg0LfQvdCw0YfQtdC90L3RjyDQv9C+0L3QsNC0IDAsNjI1INC90L7QstGWINC30LLigJnRj9C30LrQuCDQvtC00YDQsNC30YMg0YHRgtCw0Y7RgtGMINC90LXQv9GA0LjQtNCw0YLQvdC40LzQuCwg0ZYg0LzQtdGA0LXQttCwINGB0LDQvNCwINCx0LvQvtC60YPRlCDQtNGW0Y/Qu9GM0L3RltGB0YLRjCDQsdC10Lcg0LbQvtC00L3QvtCz0L4g0LDRgNC10YjRgtGDPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" class="diagram" alt="Рисунок 4. Цикл безпекової позиції. Правоохоронний тиск і досвід безкарності підвищують або знижують позицію; вона визначає, з ким варто утворювати зв’язки і які зв’язки можна використовувати. Паралізована страхом мережа не здійснює обмінів, не отримує досвіду безкарності й сама блокує подальшу діяльність. Вийти з цього стану вона може лише завдяки повільним пробним діям, спричиненим необхідністю." />
+<figcaption aria-hidden="true">Рисунок 4. Цикл безпекової позиції.
+Правоохоронний тиск і досвід безкарності підвищують або знижують
+позицію; вона визначає, з ким варто утворювати зв’язки і які зв’язки
+можна використовувати. Паралізована страхом мережа не здійснює обмінів,
+не отримує досвіду безкарності й сама блокує подальшу діяльність. Вийти
+з цього стану вона може лише завдяки повільним пробним діям, спричиненим
+необхідністю.</figcaption>
+</figure>
+<p>Налаштування моделі мало забезпечити два наслідки цього механізму, і
+під час перевірки прогонів підтверджували, що обидва відтворюються.
+Після певного порога безпекова позиція робить нові зв’язки непридатними
+від моменту їх утворення. Обмін не відбувається, без обміну зв’язки не
+підкріплюються, поступово слабшають, і мережа сама унеможливлює свою
+діяльність без жодного вилучення. Отже, компроміс між ефективністю та
+безпекою має внутрішній оптимум: після певної межі надмірна обережність
+стає такою ж згубною, як і надмірна відкритість. Оскільки мережа, що
+повністю завмерла, не отримує досвіду безкарності, цей стан підтримує
+сам себе. Разом два наслідки означають, що жорстка одночасна хвиля може
+виштовхнути мережу, яка адаптується, за точку неповернення, тоді як та
+сама доза, розподілена в часі, не здатна цього зробити.</p>
+<p>Другий механізм — <strong>кооптація</strong> (у коді —
+<code>grooming</code>): модельний опис того, як прихована мережа залучає
+учасників, на відміну від того, як держава заповнює вакансії. Новий
+посадовець входить до системи зі зв’язками, надто слабкими для
+корупційного обміну. Вони міцніють, але лише до певної межі й лише
+завдяки спільній роботі з уже корумпованими колегами. Отже, входження до
+темної мережі відбувається не внаслідок самого призначення, а за
+підтримки вже залучених учасників через наявні зв’язки. Цю
+закономірність рекрутування задокументовано для різних змов — від
+таємних товариств до картелів, що домовлялися про ціни (Erickson, 1981;
+Baker &amp; Faulkner, 1993). Звідси випливає, що некорумпована установа
+не може самостійно відродити мережу. Посади знову заповнюються через
+найм, але придатні зв’язки, які перетворюють людей на мережу,
+відновлюються лише через кооптацію; у некорумпованій установі такі
+зв’язки поступово слабшають.</p>
+<h2 id="кампанія-руйнування">Кампанія руйнування</h2>
+<p>У межах звичайного примусу посадовців викривають на гарячому на
+контрольованих вузлах. Кампанія діє інакше: вона цілеспрямовано вилучає
+посадовців, обраних за їхньою позицією в мережі. Кампанія охоплює задану
+частку активних посадовців — її інтенсивність, або дозу — і вилучає їх
+одночасно або кількома хвилями із заданим інтервалом. Вилучення
+застосовує той самий механізм розорення: посадовець втрачає накопичені
+кошти й зв’язки та повертається до резерву, звідки мережа згодом може
+залучити його знову. Популяція залишається закритою, а заміщення —
+можливим.</p>
+<p>Склад вилучених учасників залежить від правила відбору. Чотири
+правила є осердям першого дослідницького питання; їх показано на одній
+невеликій піраміді на рисунку 5. Правило «ватажок» вилучає посадовців із
+найвищим ступенем — у цій мережі це ярус патронів, що відповідає
+однойменній правоохоронній стратегії. Правило «посередник» вилучає
+посадовців із найвищою центральністю за посередництвом — тих, через кого
+проходить найбільше найкоротших шляхів між іншими учасниками. Це мости
+між осередками; у моделі ними можуть бути патрони або клієнти, пов’язані
+з двома патронами. За випадкового відбору вилучають будь-яких активних
+посадовців. Правило «клієнти» не охоплює патронів і вилучає лише нижній
+ярус.</p>
+<figure>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NjAiIGhlaWdodD0iNTIwIiB2aWV3Qm94PSIwIDAgODYwIDUyMCI+CiAgPGRlZnM+CiAgICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgogICAgICAudGl0bGUgICB7IGZvbnQ6IGJvbGQgMjBweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5kZXRhaWwgIHsgZm9udDogMTZweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmaWxsOiAjMDAwOyB9CiAgICAgIC5sZWcgICAgIHsgZm9udDogMTVweCAnVGltZXMgTmV3IFJvbWFuJywgVGltZXMsIHNlcmlmOyB0ZXh0LWFuY2hvcjogc3RhcnQ7IGZpbGw6ICMwMDA7IH0KICAgICAgLnRpZSAgICAgeyBzdHJva2U6ICM5OTk7IHN0cm9rZS13aWR0aDogMjsgZmlsbDogbm9uZTsgfQogICAgICAucGF0cm9uICB7IGZpbGw6ICM2NjY7IHN0cm9rZTogI0ZGRjsgc3Ryb2tlLXdpZHRoOiAyOyB9CiAgICAgIC5jbGllbnQgIHsgZmlsbDogI0ZGRjsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgICAgLnJpbmctayAgeyBmaWxsOiBub25lOyBzdHJva2U6ICMwMDA7IHN0cm9rZS13aWR0aDogMi41OyBzdHJva2UtZGFzaGFycmF5OiA1LDQ7IH0KICAgICAgLnJpbmctYiAgeyBmaWxsOiBub25lOyBzdHJva2U6ICMwMDA7IHN0cm9rZS13aWR0aDogMi41OyB9CiAgICAgIC5kaXZpZGVyIHsgc3Ryb2tlOiAjQ0NDOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4NjAiIGhlaWdodD0iNTIwIiBmaWxsPSIjRkZGIiAvPgoKICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDwhLS0g0J/QkNCd0JXQm9CsIDEg4oCUINCS0JDQotCQ0JbQntCaICjQvdCw0LnQstC40YnQuNC5INGB0YLRg9C/0ZbQvdGMID0g0Y/RgNGD0YEg0L/QsNGC0YDQvtC90ZbQsikgICAgIC0tPgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPGcgaWQ9InBhbmVsLWtpbmdwaW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwLDQwKSI+CiAgICA8cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDQ1LDE0MCIgLz48cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDEwMCwxNDAiIC8+CiAgICA8cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDE1NSwxNDAiIC8+PHBhdGggY2xhc3M9InRpZSIgZD0iTSAxMDAsNjAgTCAxMDAsMjE1IiAvPgogICAgPHBhdGggY2xhc3M9InRpZSIgZD0iTSA0NSwxNDAgTCAxMDAsMjE1IiAvPjxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gMTU1LDE0MCBMIDEwMCwyMTUiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJyaW5nLWsiIGN4PSIxMDAiIGN5PSI2MCIgcj0iMjYiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJwYXRyb24iIGN4PSIxMDAiIGN5PSI2MCIgcj0iMTciIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJjbGllbnQiIGN4PSI0NSIgIGN5PSIxNDAiIHI9IjE1IiAvPgogICAgPGNpcmNsZSBjbGFzcz0iY2xpZW50IiBjeD0iMTAwIiBjeT0iMTQwIiByPSIxNSIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjE1NSIgY3k9IjE0MCIgcj0iMTUiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJjbGllbnQiIGN4PSIxMDAiIGN5PSIyMTUiIHI9IjE1IiAvPgogICAgPHRleHQgY2xhc3M9InRpdGxlIiAgeD0iMTAwIiB5PSIyNzAiPtCS0LDRgtCw0LbQvtC6PC90ZXh0PgogICAgPHRleHQgY2xhc3M9ImRldGFpbCIgeD0iMTAwIiB5PSIyOTQiPtC90LDQudCy0LjRidC40Lkg0YHRgtGD0L/RltC90Yw8L3RleHQ+CiAgPC9nPgogIDxsaW5lIGNsYXNzPSJkaXZpZGVyIiB4MT0iMjIwIiB5MT0iNDAiIHgyPSIyMjAiIHkyPSIzMzAiIC8+CgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSDQn9CQ0J3QldCb0KwgMiDigJQg0J/QntCh0JXQoNCV0JTQndCY0JogKNGG0LXQvdGC0YDQsNC70YzQvdGW0YHRgtGMINC30LAg0L/QvtGB0LXRgNC10LTQvdC40YbRgtCy0L7QvCkgICAgLS0+CiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0icGFuZWwtYnJva2VyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzAsNDApIj4KICAgIDxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gNTUsNzAgTCA0MCwxMzAiIC8+PHBhdGggY2xhc3M9InRpZSIgZD0iTSA1NSw3MCBMIDkwLDEyMCIgLz4KICAgIDxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gNDAsMTMwIEwgOTAsMTIwIiAvPgogICAgPHBhdGggY2xhc3M9InRpZSIgZD0iTSA5MCwxMjAgTCAxMDAsMTkwIiAvPgogICAgPHBhdGggY2xhc3M9InRpZSIgZD0iTSAxMDAsMTkwIEwgMTUwLDE1MCIgLz48cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCwxOTAgTCAxNTAsMjE1IiAvPgogICAgPHBhdGggY2xhc3M9InRpZSIgZD0iTSAxNTAsMTUwIEwgMTUwLDIxNSIgLz4KICAgIDxjaXJjbGUgY2xhc3M9InJpbmctYiIgY3g9IjEwMCIgY3k9IjE5MCIgcj0iMjYiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJwYXRyb24iIGN4PSI1NSIgIGN5PSI3MCIgIHI9IjE3IiAvPgogICAgPGNpcmNsZSBjbGFzcz0iY2xpZW50IiBjeD0iNDAiICBjeT0iMTMwIiByPSIxNSIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjkwIiAgY3k9IjEyMCIgcj0iMTUiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJjbGllbnQiIGN4PSIxMDAiIGN5PSIxOTAiIHI9IjE1IiAvPgogICAgPGNpcmNsZSBjbGFzcz0icGF0cm9uIiBjeD0iMTUwIiBjeT0iMTUwIiByPSIxNyIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjE1MCIgY3k9IjIxNSIgcj0iMTUiIC8+CiAgICA8dGV4dCBjbGFzcz0idGl0bGUiICB4PSIxMDAiIHk9IjI3MCI+0J/QvtGB0LXRgNC10LTQvdC40Lo8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZGV0YWlsIiB4PSIxMDAiIHk9IjI5MiI+0L3QsNC50LLQuNGJ0LAg0YbQtdC90YLRgNCw0LvRjNC90ZbRgdGC0Yw8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZGV0YWlsIiB4PSIxMDAiIHk9IjMxMCI+0LfQsCDQv9C+0YHQtdGA0LXQtNC90LjRhtGC0LLQvtC8PC90ZXh0PgogIDwvZz4KICA8bGluZSBjbGFzcz0iZGl2aWRlciIgeDE9IjQ0MCIgeTE9IjQwIiB4Mj0iNDQwIiB5Mj0iMzMwIiAvPgoKICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDwhLS0g0J/QkNCd0JXQm9CsIDMg4oCUINCS0JjQn9CQ0JTQmtCe0JLQniAo0LHRg9C00Ywt0Y/QutC40Lkg0LDQutGC0LjQstC90LjQuSDQv9C+0YHQsNC00L7QstC10YbRjCkgICAgICAgLS0+CiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0icGFuZWwtcmFuZG9tIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTAsNDApIj4KICAgIDxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gMTAwLDYwIEwgNDUsMTQwIiAvPjxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gMTAwLDYwIEwgMTAwLDE0MCIgLz4KICAgIDxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gMTAwLDYwIEwgMTU1LDE0MCIgLz48cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDEwMCwyMTUiIC8+CiAgICA8cGF0aCBjbGFzcz0idGllIiBkPSJNIDQ1LDE0MCBMIDEwMCwyMTUiIC8+PHBhdGggY2xhc3M9InRpZSIgZD0iTSAxNTUsMTQwIEwgMTAwLDIxNSIgLz4KICAgIDxjaXJjbGUgY2xhc3M9InJpbmctYiIgY3g9IjQ1IiAgY3k9IjE0MCIgcj0iMjQiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJyaW5nLWIiIGN4PSIxNTUiIGN5PSIxNDAiIHI9IjI0IiAvPgogICAgPGNpcmNsZSBjbGFzcz0icGF0cm9uIiBjeD0iMTAwIiBjeT0iNjAiICByPSIxNyIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjQ1IiAgY3k9IjE0MCIgcj0iMTUiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJjbGllbnQiIGN4PSIxMDAiIGN5PSIxNDAiIHI9IjE1IiAvPgogICAgPGNpcmNsZSBjbGFzcz0iY2xpZW50IiBjeD0iMTU1IiBjeT0iMTQwIiByPSIxNSIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjEwMCIgY3k9IjIxNSIgcj0iMTUiIC8+CiAgICA8dGV4dCBjbGFzcz0idGl0bGUiICB4PSIxMDAiIHk9IjI3MCI+0JLQuNC/0LDQtNC60L7QstC+PC90ZXh0PgogICAgPHRleHQgY2xhc3M9ImRldGFpbCIgeD0iMTAwIiB5PSIyOTQiPtCx0YPQtNGMLdGF0YLQviDQsNC60YLQuNCy0L3QuNC5PC90ZXh0PgogIDwvZz4KICA8bGluZSBjbGFzcz0iZGl2aWRlciIgeDE9IjY2MCIgeTE9IjQwIiB4Mj0iNjYwIiB5Mj0iMzMwIiAvPgoKICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDwhLS0g0J/QkNCd0JXQm9CsIDQg4oCUINCa0JvQhtCE0J3QotCYICjQstC40LvRg9GH0LDRgtC4INC70LjRiNC1INC90LjQttC90ZbQuSDRj9GA0YPRgSkgICAgICAgICAgICAgLS0+CiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0icGFuZWwtY2xpZW50cyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjcwLDQwKSI+CiAgICA8cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDQ1LDE0MCIgLz48cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDEwMCwxNDAiIC8+CiAgICA8cGF0aCBjbGFzcz0idGllIiBkPSJNIDEwMCw2MCBMIDE1NSwxNDAiIC8+PHBhdGggY2xhc3M9InRpZSIgZD0iTSAxMDAsNjAgTCAxMDAsMjE1IiAvPgogICAgPHBhdGggY2xhc3M9InRpZSIgZD0iTSA0NSwxNDAgTCAxMDAsMjE1IiAvPjxwYXRoIGNsYXNzPSJ0aWUiIGQ9Ik0gMTU1LDE0MCBMIDEwMCwyMTUiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJyaW5nLWIiIGN4PSI0NSIgIGN5PSIxNDAiIHI9IjI0IiAvPgogICAgPGNpcmNsZSBjbGFzcz0icmluZy1iIiBjeD0iMTAwIiBjeT0iMTQwIiByPSIyNCIgLz4KICAgIDxjaXJjbGUgY2xhc3M9InJpbmctYiIgY3g9IjE1NSIgY3k9IjE0MCIgcj0iMjQiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJyaW5nLWIiIGN4PSIxMDAiIGN5PSIyMTUiIHI9IjI0IiAvPgogICAgPGNpcmNsZSBjbGFzcz0icGF0cm9uIiBjeD0iMTAwIiBjeT0iNjAiICByPSIxNyIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjQ1IiAgY3k9IjE0MCIgcj0iMTUiIC8+CiAgICA8Y2lyY2xlIGNsYXNzPSJjbGllbnQiIGN4PSIxMDAiIGN5PSIxNDAiIHI9IjE1IiAvPgogICAgPGNpcmNsZSBjbGFzcz0iY2xpZW50IiBjeD0iMTU1IiBjeT0iMTQwIiByPSIxNSIgLz4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjEwMCIgY3k9IjIxNSIgcj0iMTUiIC8+CiAgICA8dGV4dCBjbGFzcz0idGl0bGUiICB4PSIxMDAiIHk9IjI3MCI+0JrQu9GW0ZTQvdGC0Lg8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iZGV0YWlsIiB4PSIxMDAiIHk9IjI5MiI+0LvQuNGI0LUg0L3QuNC20L3RltC5INGP0YDRg9GBOzwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJkZXRhaWwiIHg9IjEwMCIgeT0iMzEwIj7Qv9Cw0YLRgNC+0L3RltCyINC90LUg0LLQuNC70YPRh9Cw0Y7RgtGMPC90ZXh0PgogIDwvZz4KCiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8IS0tINCb0JXQk9CV0J3QlNCQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLS0+CiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0ibGVnZW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDIwKSI+CiAgICA8Y2lyY2xlIGNsYXNzPSJwYXRyb24iIGN4PSI1MiIgIGN5PSI0MTAiIHI9IjEyIiAvPgogICAgPHRleHQgY2xhc3M9ImxlZyIgeD0iNzQiIHk9IjQxNSI+0L/QsNGC0YDQvtC9ICjRhdCw0LEg0ZbQtyDQstC40YHQvtC60LjQvCDRgdGC0YPQv9C10L3QtdC8KTwvdGV4dD4KICAgIDxjaXJjbGUgY2xhc3M9ImNsaWVudCIgY3g9IjM1MiIgY3k9IjQxMCIgcj0iMTIiIC8+CiAgICA8dGV4dCBjbGFzcz0ibGVnIiB4PSIzNzQiIHk9IjQxNSI+0LrQu9GW0ZTQvdGCPC90ZXh0PgogICAgPGNpcmNsZSBjbGFzcz0icmluZy1iIiBjeD0iNTAyIiBjeT0iNDEwIiByPSIxMyIgLz4KICAgIDx0ZXh0IGNsYXNzPSJsZWciIHg9IjUyNCIgeT0iNDE1Ij7QstC40LvRg9GH0LXQvdC40Lkg0YMg0YbRltC5INGF0LLQuNC70ZY8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0ibGVnIiB4PSI0MCIgeT0iNDQ2Ij7QmtC+0LbQvdCwINC/0LDQvdC10LvRjCDQt9Cw0YHRgtC+0YHQvtCy0YPRlCDQvtC60YDQtdC80LUg0L/RgNCw0LLQuNC70L4uINCd0LXQtNC+0YLQvtGA0LrQsNC90L3RltGB0YLRjCDQv9Cw0YLRgNC+0L3RltCyINCy0LjQutC70Y7Rh9Cw0ZQg0LLQtdGA0YXQvdGW0Lkg0Y/RgNGD0YEg0ZbQtyDQstGW0LTQsdC+0YDRgzs8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0ibGVnIiB4PSI0MCIgeT0iNDY4Ij7RgtC+0LTRliDCq9Cy0LDRgtCw0LbQvtC6wrsg0L7QsdC40YDQsNGUINC60LvRltGU0L3RgtGW0LIg0ZbQtyDQvdCw0LnQstC40YnQuNC8INGB0YLRg9C/0LXQvdC10LwsINCwINCy0LXRgNGF0ZbQstC60Lgg0L3QtSDRgdGP0LPQsNGUINC20L7QtNC90LUg0L/RgNCw0LLQuNC70L4uPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" class="diagram" alt="Рисунок 5. Чотири правила відбору на тій самій патронально-клієнтській піраміді: «ватажок» (найвищий ступінь — у цій мережі патрони), «посередник» (найвища центральність за посередництвом — міст), «випадково» і «клієнти» (лише нижній ярус). Якщо ввімкнено важіль недоторканності, правило «ватажок» обирає клієнтів із найвищим ступенем, а верхнього ярусу не сягає жодне правило." />
+<figcaption aria-hidden="true">Рисунок 5. Чотири правила відбору на тій
+самій патронально-клієнтській піраміді: «ватажок» (найвищий ступінь — у
+цій мережі патрони), «посередник» (найвища центральність за
+посередництвом — міст), «випадково» і «клієнти» (лише нижній ярус). Якщо
+ввімкнено важіль недоторканності, правило «ватажок» обирає клієнтів із
+найвищим ступенем, а верхнього ярусу не сягає жодне
+правило.</figcaption>
+</figure>
+<p>Важіль недоторканності (<code>patron-immunity?</code>) дає змогу
+з’ясувати, наскільки важливою є можливість вилучати учасників верхнього
+ярусу. За замовчуванням у коді важіль вимкнено, і кампанія може
+охоплювати патронів, тому правила «ватажок» і «посередник» здатні
+обезголовити мережу. Якщо важіль увімкнути, він захищає ярус патронів
+від усіх правил, моделюючи безкарність неопатримоніального порядку.
+Важіль навмисно не винесено до інтерфейсу, оскільки він визначає
+сценарій, а не параметр для довільного коригування. Його задають у
+Command Center або варіюють у BehaviorSpace, а процедура
+<code>setup</code> зберігає значення, встановлене до її запуску.</p>
+<p>Кампанію можна запустити за розкладом, заданим до початку прогону,
+або вручну в будь-який момент. Ручний запуск заново запускає
+послідовність хвиль, тому користувач може інтерактивно створити цілу
+історію правоохоронного тиску й простежити її наслідки на графіку. Це
+важливо для другого дослідницького питання: повторні кампанії
+відбуваються за вже підвищеної безпекової позиції й дають змогу
+відокремити ефект повторення від ефекту дози.</p>
+<h2 id="що-дає-прогін">Що дає прогін</h2>
+<p>Оскільки корупційна мережа є явно представленим об’єктом, модель
+протягом прогону реєструє не лише обсяг захоплених ресурсів, а й форму
+всієї мережі.</p>
+<p>Основний показник результату — операційна спроможність мережі: розмір
+найбільшої зв’язної групи посадовців, які й далі поєднані придатними
+зв’язками. Його співвідносять із фіксованою загальною кількістю посад,
+щоб вилучення відображалося як реальне падіння, а не маскувалося
+скороченням кількості тих, хто залишився. Крім цього, модель відстежує
+щільність мережі співучасті, кількість окремих компонентів, частку
+ресурсів, захоплених через контрольовані та неконтрольовані вузли, і
+саму безпекову позицію.</p>
+<p>За цими показниками стійкість оцінюють через два поняття, визначені в
+пропозиції. Опірність визначають за глибиною негайного падіння
+спроможності після початку кампанії. Відновлюваність — це час, потрібний
+мережі для повернення: модель задає смугу навколо середнього значення
+кожного показника до кампанії та фіксує, скільки часу потрібно, щоб
+показник знову увійшов у цю смугу й залишився в ній. На рисунку 6
+показано, як обидві величини визначають з однієї кривої
+спроможності.</p>
+<figure>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnID8+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iODMwIiBoZWlnaHQ9IjQ0NSIgdmlld0JveD0iMCAwIDgzMCA0NDUiPgogIDxkZWZzPgogICAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj48IVtDREFUQVsKICAgICAgLmF4aXMtdGl0bGUgeyBmb250OiBib2xkIDIwcHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQogICAgICAuYW5ub3RhdGlvbiB7IGZvbnQ6IDE4cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQogICAgICAuYW5uLWwgICAgICB7IGZvbnQ6IDE4cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgfQogICAgICAubm90ZSAgICAgICB7IGZvbnQ6IDE2cHggJ1RpbWVzIE5ldyBSb21hbicsIFRpbWVzLCBzZXJpZjsgZmlsbDogIzMzMzsgfQogICAgICAuYXhpcyAgICAgICB7IHN0cm9rZTogIzAwMDsgc3Ryb2tlLXdpZHRoOiAyOyB9CiAgICAgIC5iYW5kICAgICAgIHsgZmlsbDogI0VDRUNFQzsgfQogICAgICAuYmFzZWxpbmUgICB7IHN0cm9rZTogIzAwMDsgc3Ryb2tlLXdpZHRoOiAyLjU7IH0KICAgICAgLnNob2NrICAgICAgeyBzdHJva2U6ICMzMzM7IHN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogOCw4OyB9CiAgICAgIC5jdXJ2ZSAgICAgIHsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDM7IGZpbGw6IG5vbmU7IH0KICAgICAgLmN1cnZlLWRhc2ggeyBzdHJva2U6ICMzMzM7IHN0cm9rZS13aWR0aDogMzsgZmlsbDogbm9uZTsgc3Ryb2tlLWRhc2hhcnJheTogNyw3OyB9CiAgICAgIC5tZWFzdXJlICAgIHsgc3Ryb2tlOiAjMDAwOyBzdHJva2Utd2lkdGg6IDI7IH0KICAgIF1dPjwvc3R5bGU+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNGRkYiLz4KCiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDwhLS0gUFJFLVNIT0NLIEJBTkQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAtLT4KICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPGcgaWQ9ImJhbmQiPgogICAgPHJlY3QgY2xhc3M9ImJhbmQiIHg9IjcwIiB5PSIxMDUiIHdpZHRoPSI3MzAiIGhlaWdodD0iMzAiLz4KICAgIDx0ZXh0IGNsYXNzPSJub3RlIiB4PSI3OCIgeT0iMTAwIj7RgNGW0LLQtdC90Ywg0LTQviDQstGC0YDRg9GH0LDQvdC90Y88L3RleHQ+CiAgPC9nPgoKICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSBBWEVTICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC0tPgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0iYXhlcyI+CiAgICA8bGluZSBjbGFzcz0iYXhpcyIgeDE9IjcwIiB5MT0iMjUiIHgyPSI3MCIgeTI9IjM4OCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI2NiwzMyA3NCwzMyA3MCwyNSIgZmlsbD0iIzAwMCIvPgogICAgPGxpbmUgY2xhc3M9ImF4aXMiIHgxPSI3MCIgeTE9IjM4OCIgeDI9IjgwMCIgeTI9IjM4OCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI3OTIsMzg0IDc5MiwzOTIgODAwLDM4OCIgZmlsbD0iIzAwMCIvPgogICAgPHRleHQgY2xhc3M9ImF4aXMtdGl0bGUiIHg9IjQzNSIgeT0iNDI4Ij7Qp9Cw0YE8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0iYXhpcy10aXRsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYsMjA1KSByb3RhdGUoLTkwKSI+0KHQv9GA0L7QvNC+0LbQvdGW0YHRgtGMINC80LXRgNC10LbRljwvdGV4dD4KICA8L2c+CgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8IS0tIEJBU0VMSU5FLCBTSE9DSywgVFJBSkVDVE9SSUVTICAgICAgICAgICAgICAgICAgICAgICAgLS0+CiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDxnIGlkPSJ0cmFqZWN0b3JpZXMiPgogICAgPGxpbmUgY2xhc3M9ImJhc2VsaW5lIiB4MT0iNzAiIHkxPSIxMjAiIHgyPSIyODAiIHkyPSIxMjAiLz4KICAgIDxsaW5lIGNsYXNzPSJzaG9jayIgeDE9IjI4MCIgeTE9IjMyIiB4Mj0iMjgwIiB5Mj0iMzg4Ii8+CiAgICA8dGV4dCBjbGFzcz0iYW5uLWwiIHg9IjI5MCIgeT0iNDgiPtCS0YLRgNGD0YfQsNC90L3RjyDQv9GA0LDQstC+0L7RhdC+0YDQvtC90L3QuNGFINC+0YDQs9Cw0L3RltCyPC90ZXh0PgogICAgPHBhdGggY2xhc3M9ImN1cnZlIiBkPSJNIDI4MCwxMjAgQyAzMTAsMTgwIDM0MCwyODUgMzgwLDMwOCIvPgogICAgPHBhdGggY2xhc3M9ImN1cnZlIiBkPSJNIDM4MCwzMDggQyA0NjAsMjk2IDU0MCwyMTUgNjE1LDE1MiBDIDY2NSwxMjggNzIwLDEyMSA3OTUsMTIwIi8+CiAgICA8cGF0aCBjbGFzcz0iY3VydmUtZGFzaCIgZD0iTSAzODAsMzA4IEMgNDQwLDI5MiA1MDUsMjQ1IDU2NSwyMjggTCA3OTUsMjI0Ii8+CiAgPC9nPgoKICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSBST0JVU1RORVNTIC0gdmVydGljYWwgZG91YmxlIGFycm93IGF0IHRoZSB0cm91Z2ggICAgIC0tPgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0icm9idXN0bmVzcyI+CiAgICA8bGluZSBjbGFzcz0ibWVhc3VyZSIgeDE9IjM4MCIgeTE9IjE0NSIgeDI9IjM4MCIgeTI9IjI5NSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIzNzYsMTQ1IDM4NCwxNDUgMzgwLDEzNyIgZmlsbD0iIzAwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIzNzYsMjk1IDM4NCwyOTUgMzgwLDMwMyIgZmlsbD0iIzAwMCIvPgogICAgPHRleHQgY2xhc3M9ImFubi1sIiB4PSIzOTIiIHk9IjIwMCI+0J7Qv9GW0YDQvdGW0YHRgtGMPC90ZXh0PgogICAgPHRleHQgY2xhc3M9Im5vdGUiIHg9IjM5MiIgeT0iMjIyIj4o0L3QtdCz0LDQudC90LAg0YjQutC+0LTQsCk8L3RleHQ+CiAgPC9nPgoKICA8IS0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSBSRUJPVU5ESU5HIC0gaG9yaXpvbnRhbCBkb3VibGUgYXJyb3cgdG8gcmUtZW50cnkgICAgIC0tPgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0icmVib3VuZGluZyI+CiAgICA8bGluZSBjbGFzcz0ibWVhc3VyZSIgeDE9IjI4OCIgeTE9IjkzIiB4Mj0iNjMyIiB5Mj0iOTMiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMjg4LDg5IDI4OCw5NyAyODAsOTMiIGZpbGw9IiMwMDAiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iNjMyLDg5IDYzMiw5NyA2NDAsOTMiIGZpbGw9IiMwMDAiLz4KICAgIDx0ZXh0IGNsYXNzPSJhbm5vdGF0aW9uIiB4PSI0NTAiIHk9Ijc4Ij7QktGW0LTQvdC+0LLQu9GO0LLQsNC90ZbRgdGC0Yw6INGH0LDRgSDQv9C+0LLQtdGA0L3QtdC90L3RjzwvdGV4dD4KICA8L2c+CgogIDwhLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAtLT4KICA8IS0tIExFR0VORCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLS0+CiAgPCEtLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IC0tPgogIDxnIGlkPSJsZWdlbmQiPgogICAgPGxpbmUgY2xhc3M9ImN1cnZlIiB4MT0iNTg1IiB5MT0iNDAiIHgyPSI2MjMiIHkyPSI0MCIvPgogICAgPHRleHQgY2xhc3M9Im5vdGUiIHg9IjYzMSIgeT0iNDUiPtCy0ZbQtNC90L7QstC70LXQvdC90Y8gKNC10LvQsNGB0YLQuNGH0L3RltGB0YLRjCk8L3RleHQ+CiAgICA8bGluZSBjbGFzcz0iY3VydmUtZGFzaCIgeDE9IjU4NSIgeTE9IjY2IiB4Mj0iNjIzIiB5Mj0iNjYiLz4KICAgIDx0ZXh0IGNsYXNzPSJub3RlIiB4PSI2MzEiIHk9IjcxIj7QsNC00LDQv9GC0LDRhtGW0Y8gKNC90L7QstCwINGB0YLRgNGD0LrRgtGD0YDQsCk8L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" class="diagram" alt="Рисунок 6. Інтерпретація прогону. Після втручання крива спроможності падає; глибина падіння характеризує опірність. Потім крива повертається до смуги значень, що передували втручанню; час повернення характеризує відновлюваність. Мережа може відновитися за попередньою траєкторією або стабілізуватися в новій, компактнішій структурі." />
+<figcaption aria-hidden="true">Рисунок 6. Інтерпретація прогону. Після
+втручання крива спроможності падає; глибина падіння характеризує
+опірність. Потім крива повертається до смуги значень, що передували
+втручанню; час повернення характеризує відновлюваність. Мережа може
+відновитися за попередньою траєкторією або стабілізуватися в новій,
+компактнішій структурі.</figcaption>
+</figure>
+<p>Модель також має критерій колапсу з фіксацією його моменту, якого
+зазвичай бракує дослідженням стійкості. Мережа вважається зруйнованою,
+якщо після перехідного періоду протягом достатньо тривалого часу не має
+жодного придатного маршруту й не здійснює жодного корупційного обміну.
+Це може бути загибель через структурне виснаження або поведінкове
+завмирання. Такий критерій перетворює твердження «мережу зруйновано» із
+суб’єктивного судження на подію, час якої можна зафіксувати.</p>
+<p>Один висновок, отриманий під час побудови інструмента, безпосередньо
+впливає на інтерпретацію результатів. За вільного рекрутування й
+фіксованої безпекової позиції досягти колапсу лише вилученням практично
+неможливо за будь-якої дози: посади знову заповнюються, новачків
+включають до мережі й кооптують, а захоплення ресурсів відновлюється. Це
+відтворює відносну неефективність руйнування мереж, описану для
+злочинних мереж (Duijn, Kashirin, &amp; Sloot, 2014). Тому змістовними
+показниками є глибина шкоди й час відновлення, а не саме виживання.
+Колапс стає можливим лише через вплив середовища, коли безпекова позиція
+переходить точку, після якої мережа блокує власну діяльність. Це може
+статися через завищене початкове значення обережності або через страх,
+сформований повторними хвилями правоохоронного тиску.</p>
+<h2 id="калібрування-й-валідація">Калібрування й валідація</h2>
+<p>Калібрування — визначення числових параметрів моделі за даними —
+свідомо обмежене двома складовими. Середовище довіри задають за
+емпіричними розподілами інституційної довіри з опитувального компонента
+дослідження. Тому суспільство з низькою довірою є реалістичним
+емпіричним профілем, а не довільним параметром. Початкова мережа має
+відповідати стилізованим фактам реконструйованих корупційних мереж —
+щільному ядру, розрідженій периферії та малим осередкам, — але її не
+підганяють під окремий випадок. Динаміка мережі залишається
+некаліброваною, оскільки інструмент призначений для порівняння
+механізмів, а калібрування за одним випадком звузило б цю мету.</p>
+<p>Валідацію здійснюють на кількох рівнях відповідно до порівняльного
+призначення інструмента. Код верифікують на випадках із відомою
+відповіддю: чисельність популяції має залишатися сталою; прогін із
+нульовою інтенсивністю має відтворювати незбурений базовий сценарій; а
+однакові зерна генератора випадкових чисел (seed), що фіксують випадкові
+події прогону, мають давати однакові результати. Далі закономірності
+злочинних мереж із пропозиції утворюють незалежний набір валідаційних
+тестів. Інструмент має одночасно відтворити ці встановлені в інших
+дослідженнях висновки, а кожен негативний результат буде описано як
+обмеження сфери застосування. Експертні інтерв’ю дають еталонні
+закономірності й забезпечують фахову валідацію механізмів. Вимкнення
+окремих механізмів перевіряє, чи усувається саме пов’язаний із ними
+ефект. Глобальний аналіз чутливості має показати, що результати
+зберігаються в певній області простору параметрів, а не лише за одного
+набору значень.</p>
+<p>Усі результати інструмента мають два обмеження. Добра відповідність
+спостережуваним закономірностям не доводить, що в реальності діють саме
+змодельовані механізми: різні механізми можуть утворювати однакову
+закономірність. Крім того, інструмент пояснює клас корупційних мереж, а
+не конкретну мережу.</p>
+<h2 id="заплановані-розширення">Заплановані розширення</h2>
+<p>Три розширення належать до запланованої роботи й не входять до
+поточної версії моделі. Кожне з них усуває одне із зазначених
+обмежень.</p>
+<p>Перше — набір генераторів мереж різної форми, пов’язаних із теорією
+корупційних режимів: однопірамідна мережа, сформована згори донизу;
+багатопірамідна мережа, що виростає знизу; і ринкова мережа з нещільних
+ланцюгів. Кожна форма має виникати внаслідок дії того самого механізму
+за різних налаштувань, а не задаватися наперед. Отримані мережі
+перевірятимуть за структурними ознаками, що розрізняють режими. Поточна
+модель ендогенно формує багатопірамідну структуру, оскільки відкати в
+ній спрямовуються вгору.</p>
+<p>Друге — повніше моделювання виплат для забезпечення лояльності.
+Патрон міг би покривати частину санкцій проти викритого клієнта,
+витрачаючи власні кошти в обмін на мовчання й подальшу співпрацю. Нині
+модель відтворює захист, який надається згори; це розширення додало б
+другу, дорожчу його форму за аналогією з моделями наркоторгівлі, у яких
+організація підтримує родини заарештованих учасників (Manzi &amp;
+Calderoni, 2024).</p>
+<p>Третє — окрема пауза після кампанії, протягом якої мережа «залягає на
+дно». На відміну від безпекової позиції, це був би визначений період,
+коли мережа повністю припиняє залучати нових учасників, як це роблять
+реальні організації після рейду. Його тривалість скорочувалася б у міру
+звикання мережі до повторних рейдів. Безпекова позиція вже створює
+подібний ефект через страх, але окрема пауза дала б змогу розрізнити ці
+два явища.</p>
+<h2 id="відхилені-варіанти-конструкції">Відхилені варіанти
+конструкції</h2>
+<p>Під час розроблення випробувано й відхилено два варіанти. Їх
+зафіксовано, оскільки висновки з них мають загальне значення.</p>
+<p>Перший варіант — фіксований строк недопуску, протягом якого вилучені
+посадовці не можуть повернутися, — відхилено, оскільки обидва канали
+рекрутування мають спільне обмеження швидкості. Заборона лише
+перенаправляє найм, не змінюючи темпу заміщення. Другий варіант —
+моделювати безпекову позицію як змінну-запас, що поступово повертається
+до заданого в інтерфейсі значення, — відхилено на користь стану,
+сформованого навчанням. Автоматичне повернення було б артефактом, а не
+механізмом: мережа має ставати менш обережною тому, що отримала
+свідчення про зникнення загрози, а не тому, що минув заданий час.</p>
+<p>Обсяг опису відповідає його призначенню. Тут не наведено
+коефіцієнтів, порогів і темпів, хоча всі вони зібрані в одній процедурі
+калібрування й можуть варіюватися під час перебору параметрів. Опис
+подає загальну логіку рішення про захоплення ресурсів, правило зміни
+безпекової позиції та механізм кооптації, але не їхні точні обчислення.
+Він також не містить повного переліку показників результату, графіків і
+елементів інтерфейсу та не описує виконання розкладу такт за тактом. Ці
+відомості увійдуть до протоколу ODD після остаточного узгодження дизайну
+моделі.</p>
+<p>Модель є невеликим інструментом для відповіді на конкретне питання.
+Вона поєднує корупційну патронально-клієнтську мережу, суспільство,
+довіра якого забезпечує інститути протидії ресурсами й інформацією, та
+набір правил вилучення посадовців. Модель фіксує, якої шкоди зазнає
+мережа, як швидко вона відновлюється і чи змінює суспільна довіра
+результат. Вона не дає наперед визначеної відповіді, кого краще
+переслідувати — «ватажків» чи посередників — і чи допомагає прозорість.
+Натомість вона створює лабораторію, у якій ці питання можна
+досліджувати, розглядаючи нагляд як частину суспільства, а не зовнішню
+силу.</p>
+<h2 id="література">Література</h2>
+<p>Baker, W. E., &amp; Faulkner, R. R. (1993). The social organization
+of conspiracy: Illegal networks in the heavy electrical equipment
+industry. <em>American Sociological Review, 58</em>(6), 837–860.</p>
+<p>Crawford, S. E. S., &amp; Ostrom, E. (1995). A grammar of
+institutions. <em>American Political Science Review, 89</em>(3),
+582–600.</p>
+<p>Diviák, T., Dijkstra, J. K., &amp; Snijders, T. A. B. (2019).
+Structure, multiplexity, and centrality in a corruption network: The
+Czech Rath affair. <em>Trends in Organized Crime, 22</em>(3),
+274–297.</p>
+<p>Duijn, P. A. C., Kashirin, V., &amp; Sloot, P. M. A. (2014). The
+relative ineffectiveness of criminal network disruption. <em>Scientific
+Reports, 4</em>, 4238.</p>
+<p>Erickson, B. H. (1981). Secret societies and social structure.
+<em>Social Forces, 60</em>(1), 188–210.</p>
+<p>Fisun, O. (2016). Ukrainian constitutional politics:
+Neopatrimonialism, rent-seeking, and regime change. In H. E. Hale &amp;
+R. W. Orttung (Eds.), <em>Beyond the Euromaidan: Comparative
+perspectives on advancing reform in Ukraine</em> (pp. 105–123). Stanford
+University Press.</p>
+<p>Manzi, D., &amp; Calderoni, F. (2024). An agent-based model for
+assessing the resilience of drug trafficking organizations to law
+enforcement interventions. <em>Journal of Artificial Societies and
+Social Simulation, 27</em>(3), 3.</p>
+<p>Morselli, C., Giguère, C., &amp; Petit, K. (2007). The
+efficiency/security trade-off in criminal networks. <em>Social Networks,
+29</em>(1), 143–153.</p>
+  </main>
+  <footer class="page-footer">Артем Сердюк · Національний університет «Києво-Могилянська академія» · серпень 2026 року</footer>
+</body>
+</html>

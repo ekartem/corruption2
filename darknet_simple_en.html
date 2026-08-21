@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A plain-language description of the Patronage Dark Network model: why removing corrupt officials is not enough. With audio narration.">
+<title>Why Removing Corrupt Officials Is Not Enough: A Small Society and Its Rules</title>
+<style>
+:root {
+color-scheme: light;
+--canvas: #e8eff3;
+--paper: #fffdfa;
+--ink: #263641;
+--muted: #667784;
+--accent: #2f7180;
+--accent-dark: #1f4d59;
+--accent-soft: #dcecef;
+--line: #c7d6dc;
+--link: #9a4f38;
+--focus: #b85e43;
+--shadow: 0 18px 48px rgba(32, 72, 84, 0.12);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--canvas); }
+body {
+margin: 0;
+color: var(--ink);
+background:
+radial-gradient(circle at 12% 7%, rgba(255, 255, 255, 0.92), transparent 29rem),
+radial-gradient(circle at 88% 24%, rgba(174, 207, 215, 0.26), transparent 27rem),
+var(--canvas);
+font-family: Aptos, Calibri, "Segoe UI", Arial, sans-serif;
+font-size: 17px;
+line-height: 1.6;
+}
+.site-bar {
+width: min(1080px, calc(100% - 32px));
+margin: 20px auto 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+color: var(--muted);
+font-size: 0.82rem;
+}
+.site-bar > a {
+flex: none;
+color: var(--accent-dark);
+font-weight: 700;
+white-space: nowrap;
+text-decoration: none;
+}
+.site-bar > a:hover { color: var(--link); }
+.site-bar > a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-label { flex: 1 1 auto; text-align: center; letter-spacing: 0.04em; }
+.lang-switch {
+display: inline-flex;
+flex: none;
+gap: 3px;
+padding: 3px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 999px;
+box-shadow: 0 2px 6px rgba(32, 72, 84, 0.08);
+}
+.lang-opt {
+display: inline-flex;
+min-width: 58px;
+min-height: 30px;
+align-items: center;
+justify-content: center;
+padding: 0 13px;
+color: var(--accent-dark);
+background: transparent;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+line-height: 1.1;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 150ms ease, color 150ms ease;
+}
+.lang-opt:hover { color: var(--accent-dark); background: var(--accent-soft); }
+.lang-opt[aria-current] { color: #ffffff; background: var(--accent); box-shadow: 0 1px 3px rgba(31,77,89,.35); }
+.lang-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main.document {
+width: min(1080px, calc(100% - 32px));
+margin: 16px auto 34px;
+padding: 64px 76px 80px;
+background: var(--paper);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+margin: 0 0 18px;
+color: var(--accent-dark);
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(2rem, 4vw, 2.75rem);
+font-weight: 500;
+line-height: 1.12;
+letter-spacing: -0.025em;
+}
+.doc-byline {
+display: grid;
+gap: 2px;
+margin: 0 0 32px;
+padding: 0 0 16px;
+color: var(--muted);
+border-bottom: 1px solid var(--line);
+font-size: 0.85rem;
+line-height: 1.45;
+}
+.doc-byline .byline-name { color: var(--ink); font-size: 0.95rem; font-weight: 700; }
+.doc-byline .byline-copy { margin-top: 4px; font-size: 0.78rem; }
+.doc-byline a { color: var(--link); }
+h2 {
+margin: 46px 0 15px;
+padding-top: 10px;
+color: var(--accent-dark);
+font-size: 1.46rem;
+line-height: 1.25;
+border-top: 1px solid var(--line);
+}
+h3 {
+margin: 30px 0 10px;
+color: #355e68;
+font-size: 1.13rem;
+line-height: 1.3;
+}
+p { margin: 0 0 0.92em; }
+ul, ol { margin: 0.4em 0 1.05em; padding-left: 1.55em; }
+li { margin: 0.3em 0; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+.model-link { font-weight: 700; }
+.model-link::after { content: "\00a0\25b8"; font-size: 0.86em; }
+strong { color: #213f48; }
+code {
+padding: 0.1em 0.34em;
+color: #245662;
+background: #e8f0f2;
+border-radius: 4px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+font-size: 0.84em;
+}
+.narration {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 11px;
+margin: 0 0 34px;
+padding: 12px 15px;
+background: var(--accent-soft);
+border: 1px solid var(--line);
+border-radius: 12px;
+}
+.narration-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+min-height: 40px;
+padding: 0 18px 0 15px;
+color: #ffffff;
+background: var(--accent);
+border: 1px solid var(--accent);
+border-radius: 999px;
+font-family: inherit;
+font-size: 0.84rem;
+font-weight: 800;
+line-height: 1.2;
+cursor: pointer;
+transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.narration-btn:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(31, 77, 89, 0.18); }
+.narration-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.narration-btn svg { flex: none; width: 14px; height: 14px; fill: currentColor; }
+.narration-btn .icon-pause { display: none; }
+.narration-btn.is-playing .icon-play { display: none; }
+.narration-btn.is-playing .icon-pause { display: inline; }
+.narration-btn--compact { min-height: 35px; padding: 0 15px 0 12px; font-size: 0.78rem; }
+.narration audio { display: none; }
+.narration-note a { color: var(--link); }
+.narration-seek {
+flex: 1 1 150px;
+min-width: 110px;
+height: 6px;
+margin: 0;
+accent-color: var(--accent);
+cursor: pointer;
+}
+.narration-time {
+flex: none;
+color: var(--accent-dark);
+font-size: 0.78rem;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+}
+.narration-note { flex: 1 1 100%; margin: 0; color: var(--muted); font-size: 0.76rem; line-height: 1.4; }
+figure {
+margin: 32px auto 26px;
+padding: 15px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 11px;
+break-inside: avoid;
+overflow-x: auto;
+}
+figure img,
+figure svg,
+img.diagram {
+display: block;
+width: 100%;
+min-width: 660px;
+height: auto;
+margin: 0 auto;
+}
+figcaption {
+margin-top: 13px;
+color: var(--muted);
+font-size: 0.88rem;
+line-height: 1.45;
+}
+figcaption b, figcaption strong { color: var(--ink); font-weight: 700; }
+.table-wrap { width: 100%; margin: 12px 0 30px; overflow-x: auto; }
+table {
+width: 100%;
+margin: 12px 0 30px;
+border-collapse: collapse;
+font-size: 0.9rem;
+line-height: 1.42;
+}
+thead { background: var(--accent-soft); }
+th, td {
+padding: 10px 11px;
+vertical-align: top;
+text-align: left;
+border: 1px solid var(--line);
+}
+th { color: var(--accent-dark); font-weight: 700; }
+tbody tr:nth-child(even) { background: #f8fbfb; }
+.page-footer {
+width: min(1080px, calc(100% - 32px));
+margin: 0 auto 30px;
+color: var(--muted);
+text-align: center;
+font-size: 0.78rem;
+line-height: 1.5;
+}
+@media (max-width: 760px) {
+body { font-size: 16px; }
+.site-bar { margin-top: 14px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.site-label { display: none; }
+main.document { width: 100%; margin: 12px 0 0; padding: 36px 20px 56px; border-inline: 0; border-radius: 0; }
+figure { margin-inline: -8px; padding: 9px; }
+.narration { margin-inline: 0; }
+.narration-btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.narration-btn, .lang-opt { transition: none; }
+.narration-btn:hover { transform: none; }
+}
+@media print {
+@page { size: A4; margin: 18mm 17mm 20mm; }
+html, body { background: #ffffff; }
+body { color: #000000; font-size: 10.5pt; line-height: 1.42; }
+.site-bar, .page-footer, .narration { display: none; }
+main.document { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+h1 { color: #000000; font-size: 22pt; }
+.doc-byline { padding: 0; color: #333333; background: transparent; border: 0; }
+h2 { margin-top: 24pt; color: #000000; font-size: 14pt; break-after: avoid; }
+h3 { color: #000000; break-after: avoid; }
+figure { padding: 0; border: 0; overflow: visible; }
+figure img, figure svg, img.diagram { min-width: 0; }
+table { font-size: 8.5pt; break-inside: auto; }
+tr, figure, figcaption { break-inside: avoid; }
+thead { display: table-header-group; }
+a { color: inherit; text-decoration: none; }
+.model-link::after { content: ""; }
+}
+</style>
+</head>
+<body>
+  <nav class="site-bar" aria-label="Document navigation">
+    <a href="index.html">← Overview</a>
+    <span class="site-label">Plain-language version · Patronage Dark Network</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-opt" href="darknet_simple_en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+      <a class="lang-opt" href="darknet_simple_ua.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+    </div>
+  </nav>
+  <main class="document">
+<h1>Why Removing Corrupt Officials Is Not Enough: A Small Society and Its Rules</h1>
+<p class="doc-byline">
+<span class="byline-name">Artem Serdyuk</span>
+<span class="byline-affil">National University of Kyiv-Mohyla Academy · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
+<span class="byline-copy">August 2026 · © 2026 Artem Serdyuk. All rights reserved.</span>
+</p>
+<div class="narration">
+<button class="narration-btn" type="button" aria-pressed="false" data-label-play="Listen to this page" data-label-pause="Pause narration"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path class="icon-play" d="M2.6 1 12 7l-9.4 6z"/><path class="icon-pause" d="M2.6 1.3h3.1v11.4H2.6zm5.7 0h3.1v11.4H8.3z"/></svg><span class="narration-btn-label">Listen to this page</span></button>
+<input class="narration-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Narration position">
+<span class="narration-time">0:00 / –:––</span>
+<audio class="narration-audio" preload="metadata" src="darknet_en.mp3"></audio>
+<p class="narration-note">Audio narration of this page. <noscript><a href="darknet_en.mp3">Open the MP3 file</a></noscript></p>
+</div>
+<p>A familiar pattern appears in countries that fight corruption. An investigation ends with the arrest of a group of officials. Within a year, the same public budget is being misused again. Some of the officials are new; others have been promoted from within. The people have changed, but the structure has survived.</p>
+<p>This study asks why. To examine the question, we created a small artificial society with explicit rules. We then tried to break its corruption network in several different ways to see what works, and under what conditions.</p>
+<p>The society is closed. No one enters and no one leaves. It contains ordinary citizens, officials who handle public money, and watchdogs—activists and journalists who examine what officials do. Officials who are removed do not disappear from the system. They move into a reserve and may later be hired again. This is a crucial rule: people can always be replaced.</p>
+<p>Officials form two tiers. The lower tier handles the money, carries out the diversion, and can be caught. Above them are a few patrons. A patron does not touch the money directly. Instead, they take a cut from the officials below, protect them, and remain beyond routine inspection because they sign nothing. Reaching a patron requires a deliberate campaign. The model also includes a scenario in which patrons cannot be targeted at all—as is often the case in practice.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 740">
+  <defs>
+    <style type="text/css">
+      .n-title    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-sub      { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-title-lt { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .n-sub-lt   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .elabel     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .leg        { font: 15px 'Times New Roman', Times, serif; text-anchor: start; fill: #000; }
+      .lbg        { fill: #FFF; fill-opacity: 0.92; stroke: none; }
+      .money { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .civil { fill: url(#stripes); stroke: #555; stroke-width: 2; }
+      .env   { fill: #666; stroke: #FFF; stroke-width: 2; }
+      .campaign { fill: #FFF; stroke: #000; stroke-width: 3; stroke-dasharray: 10,6; }
+      .arrow   { stroke: #000; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-d { stroke: #000; stroke-width: 2; fill: none; stroke-dasharray: 8,6; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000" /></marker>
+    <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E8E8E8" /><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="3" /></pattern>
+  </defs>
+  <rect width="1060" height="740" fill="#FFF" />
+
+  <g id="edges">
+    <!-- audit -> nodes: enforcement -->
+    <path class="arrow" d="M 200,120 L 415,196" />
+    <rect class="lbg" x="215" y="128" width="180" height="48" />
+    <text class="elabel" x="305" y="146">enforcement:</text>
+    <text class="elabel" x="305" y="168">catch and remove</text>
+    <!-- watchdogs -> nodes: disclosure -->
+    <path class="arrow" d="M 880,350 L 655,240" />
+    <rect class="lbg" x="700" y="262" width="130" height="48" />
+    <text class="elabel" x="765" y="280">monitoring →</text>
+    <text class="elabel" x="765" y="302">disclosure</text>
+    <!-- nodes -> citizens: what they see -->
+    <path class="arrow" d="M 545,250 L 590,540" />
+    <rect class="lbg" x="480" y="372" width="150" height="48" />
+    <text class="elabel" x="555" y="390">disclosure:</text>
+    <text class="elabel" x="555" y="412">what they see</text>
+    <!-- clients -> nodes: capture -->
+    <path class="arrow" d="M 300,330 L 448,252" />
+    <rect class="lbg" x="292" y="266" width="200" height="27" />
+    <text class="elabel" x="390" y="285">capture, displacement</text>
+    <!-- clients <-> patrons -->
+    <path class="arrow" d="M 185,392 L 185,510" />
+    <rect class="lbg" x="196" y="428" width="90" height="27" />
+    <text class="elabel" x="241" y="447">kickbacks</text>
+    <path class="arrow" d="M 165,510 L 165,392" />
+    <rect class="lbg" x="60" y="428" width="100" height="27" />
+    <text class="elabel" x="110" y="447">protection</text>
+    <!-- citizens -> watchdogs: participation -->
+    <path class="arrow" d="M 690,565 L 930,414" />
+    <rect class="lbg" x="740" y="470" width="120" height="27" />
+    <text class="elabel" x="800" y="489">participation</text>
+    <!-- citizens trust -> audit funding (dashed, slow) -->
+    <path class="arrow-d" d="M 560,540 L 165,124" />
+    <rect class="lbg" x="196" y="206" width="150" height="48" />
+    <text class="elabel" x="271" y="224">trust funds and</text>
+    <text class="elabel" x="271" y="246">mandates audit</text>
+    <!-- reserve <-> clients: recruitment / return -->
+    <path class="arrow" d="M 860,612 L 640,648 L 300,392" marker-start="url(#arrowhead)" />
+    <rect class="lbg" x="655" y="614" width="190" height="27" />
+    <text class="elabel" x="750" y="633">recruitment / return</text>
+    <!-- campaign -> clients & patrons -->
+    <path class="arrow" d="M 658,100 L 390,160 L 322,330" />
+    <rect class="lbg" x="402" y="120" width="228" height="27" />
+    <text class="elabel" x="516" y="139">removes by network position</text>
+  </g>
+
+  <g id="nodes">
+    <g><rect class="env" x="80" y="56" width="240" height="64" rx="6" />
+      <text class="n-title-lt" x="200" y="84">State audit</text>
+      <text class="n-sub-lt" x="200" y="106">moving watched set</text></g>
+    <g><rect class="campaign" x="655" y="40" width="330" height="70" rx="6" />
+      <text class="n-title" x="820" y="70">Disruption campaign</text>
+      <text class="n-sub" x="820" y="94">kingpin / broker / random / clients</text></g>
+    <g><rect class="env" x="415" y="186" width="240" height="64" rx="6" />
+      <text class="n-title-lt" x="535" y="214">Resource nodes</text>
+      <text class="n-sub-lt" x="535" y="236">funds; two channels</text></g>
+    <g><rect class="money" x="60" y="328" width="260" height="64" rx="6" />
+      <text class="n-title" x="190" y="356">Officials (clients)</text>
+      <text class="n-sub" x="190" y="378">capture; can be caught</text></g>
+    <g><rect class="money" x="65" y="510" width="250" height="64" rx="6" />
+      <text class="n-title" x="190" y="538">Patrons</text>
+      <text class="n-sub" x="190" y="560">hubs; never caught in the act</text></g>
+    <g><rect class="civil" x="880" y="350" width="160" height="64" rx="6" />
+      <text class="n-title" x="960" y="378">Watchdogs</text>
+      <text class="n-sub" x="960" y="400">follow distrust</text></g>
+    <g><rect class="civil" x="480" y="540" width="260" height="64" rx="6" />
+      <text class="n-title" x="610" y="568">Citizens</text>
+      <text class="n-sub" x="610" y="590">institutional trust</text></g>
+    <g><rect class="money" x="855" y="580" width="180" height="64" rx="6" />
+      <text class="n-title" x="945" y="608">Reserve</text>
+      <text class="n-sub" x="945" y="630">closed population</text></g>
+  </g>
+
+  <g id="legend">
+    <rect class="money" x="30" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="64" y="674">the corrupt network</text>
+    <rect class="civil" x="230" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="264" y="674">public oversight</text>
+    <rect class="env" x="420" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="454" y="674">environment</text>
+    <rect class="campaign" x="580" y="660" width="26" height="18" rx="3" />
+    <text class="leg" x="614" y="674">intervention under study</text>
+    <text class="leg" x="30" y="706">closed society: citizens, officials, and watchdogs together are constant (active + reserve); ties of complicity carry corrupt exchange</text>
+    <text class="leg" x="30" y="728">complicity ties among officials are omitted here for clarity; the network's security posture governs which ties are usable</text>
+  </g>
+</svg>
+<figcaption><b>Figure 1.</b> The society at a glance. Citizens fund the audit and report to it; watchdogs reveal; the state audit catches and removes. Officials in two tiers divert funds, and removed officials return to a reserve.</figcaption></figure>
+<p>Officials are connected by relationships of trust. Public money is not diverted with a stranger. An official needs someone they know and expect to remain silent. A corrupt exchange can take place only when two officials trust each other enough. That is what makes the scheme a network rather than simply a collection of corrupt individuals.</p>
+<p>Getting the job does not automatically bring a newcomer into that network. A newly hired official arrives without trusted ties and develops them gradually by working alongside people already involved. This has an important consequence. If everyone in an office is dismissed and replaced, the office can be restaffed, but the network is not automatically rebuilt. It can regrow only through someone who retains or recovers old ties.</p>
+<p>The most distinctive mechanism is a shared level of caution across the network. Arrests make the whole network more careful. Officials avoid offices under observation, choose partners more selectively, and demand stronger trust before any exchange. Unpunished exchanges have the opposite effect. Each one suggests that the environment is permissive, so caution falls. No outside actor sets this level; the network learns it from its own experience.</p>
+<p>Caution protects the network, but it also carries an internal cost. If caution becomes too high, exchanges stop. Without exchanges, no new trust is built, existing relationships weaken, and the network can wither without another arrest. This creates a threshold. One severe campaign may push the network beyond it and into a state from which it does not recover. The same number of arrests spread over a longer period may fail to do so.</p>
+<p>As in the companion study, seeing corruption and punishing it are separate capacities. Watchdogs can make the network visible, but only the state audit can remove officials. Here the argument departs from much of the research on criminal networks: the audit is not an outside force with a fixed capacity. It is funded from public budgets, learns about cases through citizen reports, and has a capacity that depends on public trust. In a society with high trust, the audit sees more and acts faster. Where trust has collapsed, it sees less and acts slowly. The same enforcement campaign can therefore have very different effects in high-trust and low-trust societies. The corruption network and the effort against it belong to the same social system.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470">
+  <defs>
+    <style type="text/css">
+      .n-title    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-sub      { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .n-title-lt { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .n-sub-lt   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #FFF; }
+      .elabel     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .leg        { font: 15px 'Times New Roman', Times, serif; text-anchor: start; fill: #000; }
+      .lbg        { fill: #FFF; fill-opacity: 0.92; stroke: none; }
+      .money { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .civil { fill: url(#stripes); stroke: #555; stroke-width: 2; }
+      .env   { fill: #666; stroke: #FFF; stroke-width: 2; }
+      .arrow   { stroke: #000; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-d { stroke: #000; stroke-width: 2; fill: none; stroke-dasharray: 8,6; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000" /></marker>
+    <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E8E8E8" /><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="3" /></pattern>
+  </defs>
+  <rect width="880" height="470" fill="#FFF" />
+
+  <g id="edges">
+    <!-- watchdogs -> disclosure -->
+    <path class="arrow" d="M 190,124 L 355,190" />
+    <!-- audit -> disclosure -->
+    <path class="arrow" d="M 690,124 L 525,190" />
+    <!-- audit -> enforcement (alone) -->
+    <path class="arrow" d="M 725,132 L 665,266" />
+    <!-- disclosure -> trust -->
+    <path class="arrow" d="M 350,254 L 235,330" />
+    <rect class="lbg" x="212" y="270" width="176" height="27" />
+    <text class="elabel" x="300" y="289">what the public sees</text>
+    <!-- enforcement -> risk -->
+    <path class="arrow" d="M 645,298 L 600,338" />
+    <rect class="lbg" x="500" y="296" width="160" height="27" />
+    <text class="elabel" x="580" y="315">risk to officials</text>
+    <!-- patrons dashed: feel disclosure, not enforcement -->
+    <path class="arrow-d" d="M 430,254 L 430,338" />
+    
+  </g>
+
+  <g id="nodes">
+    <g><rect class="civil" x="40" y="60" width="300" height="64" rx="6" />
+      <text class="n-title" x="190" y="88">Civic watchdogs</text>
+      <text class="n-sub" x="190" y="110">reveal, cannot arrest</text></g>
+    <g><rect class="env" x="560" y="60" width="260" height="64" rx="6" />
+      <text class="n-title-lt" x="690" y="88">State audit</text>
+      <text class="n-sub-lt" x="690" y="110">reveals and arrests</text></g>
+    <g><rect class="money" x="340" y="190" width="185" height="64" rx="6" />
+      <text class="n-title" x="432" y="218">Disclosure</text>
+      <text class="n-sub" x="432" y="240">channel 1: seeing</text></g>
+    <g><rect class="env" x="555" y="234" width="200" height="64" rx="6" />
+      <text class="n-title-lt" x="655" y="262">Enforcement</text>
+      <text class="n-sub-lt" x="655" y="284">channel 2: removing</text></g>
+    <g><rect class="civil" x="60" y="330" width="290" height="64" rx="6" />
+      <text class="n-title" x="205" y="358">Public trust</text>
+      <text class="n-sub" x="205" y="380">falls as more is seen</text></g>
+    <g><rect class="money" x="430" y="338" width="300" height="64" rx="6" />
+      <text class="n-title" x="580" y="366">Officials' calculus</text>
+      <text class="n-sub" x="580" y="388">patrons feel only channel 1</text></g>
+  </g>
+
+  <g id="legend">
+    <text class="leg" x="40" y="430">the two channels can move separately: a transparency reform raises disclosure without enforcement —</text>
+    <text class="leg" x="40" y="452">more is seen, nothing more is punished — and trust falls while capture continues</text>
+  </g>
+</svg>
+<figcaption><b>Figure 2.</b> Two separate channels. Watchdogs and the audit determine what the public sees; only the audit creates risk for officials, and patrons feel the first channel alone.</figcaption></figure>
+<p>A campaign removes a share of officials either all at once or in several waves. Targets are selected by one of four strategies. The first removes the most connected officials—usually the patrons—in what law enforcement calls a kingpin strategy. The second removes the brokers who connect one cell to another. The third removes officials at random. The fourth removes only the lower tier and leaves the patrons untouched, as happens when patrons are effectively immune.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520">
+  <defs>
+    <style type="text/css">
+      .title   { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .detail  { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; fill: #000; }
+      .leg     { font: 15px 'Times New Roman', Times, serif; text-anchor: start; fill: #000; }
+      .tie     { stroke: #999; stroke-width: 2; fill: none; }
+      .patron  { fill: #666; stroke: #FFF; stroke-width: 2; }
+      .client  { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .ring-k  { fill: none; stroke: #000; stroke-width: 2.5; stroke-dasharray: 5,4; }
+      .ring-b  { fill: none; stroke: #000; stroke-width: 2.5; }
+      .divider { stroke: #CCC; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="860" height="520" fill="#FFF" />
+
+  <!-- one shared pyramid, drawn four times under four rules -->
+  <!-- panel geometry: each panel 200 wide; nodes are relative to panel origin -->
+
+  <!-- ======================================================== -->
+  <!-- PANEL 1 — KINGPIN (highest degree = the patron tier)      -->
+  <!-- ======================================================== -->
+  <g id="panel-kingpin" transform="translate(10,40)">
+    <!-- ties -->
+    <path class="tie" d="M 100,60 L 45,140" /><path class="tie" d="M 100,60 L 100,140" />
+    <path class="tie" d="M 100,60 L 155,140" /><path class="tie" d="M 100,60 L 100,215" />
+    <path class="tie" d="M 45,140 L 100,215" /><path class="tie" d="M 155,140 L 100,215" />
+    <!-- selection ring on the patron -->
+    <circle class="ring-k" cx="100" cy="60" r="26" />
+    <!-- nodes: 1 patron (hub) + 4 clients -->
+    <circle class="patron" cx="100" cy="60" r="17" />
+    <circle class="client" cx="45"  cy="140" r="15" />
+    <circle class="client" cx="100" cy="140" r="15" />
+    <circle class="client" cx="155" cy="140" r="15" />
+    <circle class="client" cx="100" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Kingpin</text>
+    <text class="detail" x="100" y="294">highest degree</text>
+  </g>
+  <line class="divider" x1="220" y1="40" x2="220" y2="330" />
+
+  <!-- ======================================================== -->
+  <!-- PANEL 2 — BROKER (highest betweenness = the bridge)       -->
+  <!-- ======================================================== -->
+  <g id="panel-broker" transform="translate(230,40)">
+    <!-- two small clusters joined by one bridging client -->
+    <path class="tie" d="M 55,70 L 40,130" /><path class="tie" d="M 55,70 L 90,120" />
+    <path class="tie" d="M 40,130 L 90,120" />
+    <path class="tie" d="M 90,120 L 100,190" />
+    <path class="tie" d="M 100,190 L 150,150" /><path class="tie" d="M 100,190 L 150,215" />
+    <path class="tie" d="M 150,150 L 150,215" />
+    <!-- selection ring on the bridge -->
+    <circle class="ring-b" cx="100" cy="190" r="26" />
+    <circle class="patron" cx="55"  cy="70"  r="17" />
+    <circle class="client" cx="40"  cy="130" r="15" />
+    <circle class="client" cx="90"  cy="120" r="15" />
+    <circle class="client" cx="100" cy="190" r="15" />
+    <circle class="patron" cx="150" cy="150" r="17" />
+    <circle class="client" cx="150" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Broker</text>
+    <text class="detail" x="100" y="294">highest betweenness</text>
+  </g>
+  <line class="divider" x1="440" y1="40" x2="440" y2="330" />
+
+  <!-- ======================================================== -->
+  <!-- PANEL 3 — RANDOM (any active official)                    -->
+  <!-- ======================================================== -->
+  <g id="panel-random" transform="translate(450,40)">
+    <path class="tie" d="M 100,60 L 45,140" /><path class="tie" d="M 100,60 L 100,140" />
+    <path class="tie" d="M 100,60 L 155,140" /><path class="tie" d="M 100,60 L 100,215" />
+    <path class="tie" d="M 45,140 L 100,215" /><path class="tie" d="M 155,140 L 100,215" />
+    <!-- rings scattered on two arbitrary nodes -->
+    <circle class="ring-b" cx="45"  cy="140" r="24" />
+    <circle class="ring-b" cx="155" cy="140" r="24" />
+    <circle class="patron" cx="100" cy="60"  r="17" />
+    <circle class="client" cx="45"  cy="140" r="15" />
+    <circle class="client" cx="100" cy="140" r="15" />
+    <circle class="client" cx="155" cy="140" r="15" />
+    <circle class="client" cx="100" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Random</text>
+    <text class="detail" x="100" y="294">any active official</text>
+  </g>
+  <line class="divider" x1="660" y1="40" x2="660" y2="330" />
+
+  <!-- ======================================================== -->
+  <!-- PANEL 4 — CLIENTS (spare the top, hit the base)           -->
+  <!-- ======================================================== -->
+  <g id="panel-clients" transform="translate(670,40)">
+    <path class="tie" d="M 100,60 L 45,140" /><path class="tie" d="M 100,60 L 100,140" />
+    <path class="tie" d="M 100,60 L 155,140" /><path class="tie" d="M 100,60 L 100,215" />
+    <path class="tie" d="M 45,140 L 100,215" /><path class="tie" d="M 155,140 L 100,215" />
+    <!-- rings on every client, patron spared -->
+    <circle class="ring-b" cx="45"  cy="140" r="24" />
+    <circle class="ring-b" cx="100" cy="140" r="24" />
+    <circle class="ring-b" cx="155" cy="140" r="24" />
+    <circle class="ring-b" cx="100" cy="215" r="24" />
+    <circle class="patron" cx="100" cy="60"  r="17" />
+    <circle class="client" cx="45"  cy="140" r="15" />
+    <circle class="client" cx="100" cy="140" r="15" />
+    <circle class="client" cx="155" cy="140" r="15" />
+    <circle class="client" cx="100" cy="215" r="15" />
+    <text class="title"  x="100" y="270">Clients</text>
+    <text class="detail" x="100" y="294">base only, patrons spared</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- LEGEND                                                    -->
+  <!-- ======================================================== -->
+  <g id="legend" transform="translate(0,20)">
+    <circle class="patron" cx="52"  cy="410" r="12" />
+    <text class="leg" x="74" y="415">patron (hub, high degree)</text>
+    <circle class="client" cx="322" cy="410" r="12" />
+    <text class="leg" x="344" y="415">client</text>
+    <circle class="ring-b" cx="472" cy="410" r="13" />
+    <text class="leg" x="494" y="415">arrested this wave</text>
+    <text class="leg" x="40" y="446">Each panel applies one rule to the same pyramid; patron-immunity (a scenario lever) removes the patron tier from every rule,</text>
+    <text class="leg" x="40" y="468">so under immunity kingpin falls on the highest-degree clients and no rule reaches the top.</text>
+  </g>
+</svg>
+<figcaption><b>Figure 3.</b> Four ways to choose targets, applied to the same network. When patrons are untouchable, every rule falls on the lower tier.</figcaption></figure>
+<p>We track not only how much money is diverted, but also how the network changes over time. How many officials remain connected by ties strong enough to support corrupt exchanges? How far does that number fall after a campaign? How long does recovery take? Does the network return to its previous form, come back smaller and denser, or move its activity to offices that are not being watched? Collapse also has a strict definition: the network counts as broken only if, for an extended period, no viable connection remains and no corrupt exchange takes place.</p>
+<figure><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 445">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .axis-title { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .annotation { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann-l      { font: 18px 'Times New Roman', Times, serif; }
+      .note       { font: 16px 'Times New Roman', Times, serif; fill: #333; }
+      .axis       { stroke: #000; stroke-width: 2; }
+      .band       { fill: #ECECEC; }
+      .baseline   { stroke: #000; stroke-width: 2.5; }
+      .shock      { stroke: #333; stroke-width: 2; stroke-dasharray: 8,8; }
+      .curve      { stroke: #000; stroke-width: 3; fill: none; }
+      .curve-dash { stroke: #333; stroke-width: 3; fill: none; stroke-dasharray: 7,7; }
+      .measure    { stroke: #000; stroke-width: 2; }
+    ]]></style>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ==================================================== -->
+  <!-- PRE-SHOCK BAND                                       -->
+  <!-- ==================================================== -->
+  <g id="band">
+    <rect class="band" x="70" y="105" width="730" height="30"/>
+    <text class="note" x="78" y="100">pre-shock level</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- AXES                                                 -->
+  <!-- ==================================================== -->
+  <g id="axes">
+    <line class="axis" x1="70" y1="25" x2="70" y2="388"/>
+    <polygon points="66,33 74,33 70,25" fill="#000"/>
+    <line class="axis" x1="70" y1="388" x2="800" y2="388"/>
+    <polygon points="792,384 792,392 800,388" fill="#000"/>
+    <text class="axis-title" x="435" y="428">Time</text>
+    <text class="axis-title" transform="translate(26,205) rotate(-90)">Network capacity</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- BASELINE, SHOCK, TRAJECTORIES                        -->
+  <!-- ==================================================== -->
+  <g id="trajectories">
+    <line class="baseline" x1="70" y1="120" x2="280" y2="120"/>
+    <line class="shock" x1="280" y1="32" x2="280" y2="388"/>
+    <text class="ann-l" x="290" y="48">Enforcement intervention</text>
+    <path class="curve" d="M 280,120 C 310,180 340,285 380,308"/>
+    <path class="curve" d="M 380,308 C 460,296 540,215 615,152 C 665,128 720,121 795,120"/>
+    <path class="curve-dash" d="M 380,308 C 440,292 505,245 565,228 L 795,224"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- ROBUSTNESS - vertical double arrow at the trough     -->
+  <!-- ==================================================== -->
+  <g id="robustness">
+    <line class="measure" x1="380" y1="145" x2="380" y2="295"/>
+    <polygon points="376,145 384,145 380,137" fill="#000"/>
+    <polygon points="376,295 384,295 380,303" fill="#000"/>
+    <text class="ann-l" x="392" y="200">Robustness</text>
+    <text class="note" x="392" y="222">(immediate damage)</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- REBOUNDING - horizontal double arrow to re-entry     -->
+  <!-- ==================================================== -->
+  <g id="rebounding">
+    <line class="measure" x1="288" y1="93" x2="632" y2="93"/>
+    <polygon points="288,89 288,97 280,93" fill="#000"/>
+    <polygon points="632,89 632,97 640,93" fill="#000"/>
+    <text class="annotation" x="450" y="78">Rebounding: time to recovery</text>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- LEGEND                                               -->
+  <!-- ==================================================== -->
+  <g id="legend">
+    <line class="curve" x1="585" y1="40" x2="623" y2="40"/>
+    <text class="note" x="631" y="45">recovery (elasticity)</text>
+    <line class="curve-dash" x1="585" y1="66" x2="623" y2="66"/>
+    <text class="note" x="631" y="71">adaptation (new structure)</text>
+  </g>
+</svg>
+<figcaption><b>Figure 4.</b> Reading one run. How far the network’s strength falls after a campaign, and how long it takes to recover, if it recovers at all.</figcaption></figure>
+<p>The initial result is sobering. With unrestricted hiring, and if arrests do not increase caution, removing officials alone cannot destroy the network, no matter how large the campaign. Offices hire replacements, insiders recruit newcomers, and diversion resumes. This echoes earlier findings about drug-trafficking organizations and suggests that the same logic applies to corruption networks. The network breaks only when its environment turns against it: either excessive caution drives it into paralysis, or a high-trust public keeps the audit effective.</p>
+<p>Three research questions follow. Which targeting strategy causes the most lasting damage? Is one concentrated blow more effective than several smaller ones? And, above all, does the same campaign work differently where public trust is high and where it is low? The expectations are stated in advance: a low-trust society should shelter a more resilient network, while untouchable patrons should change which strategy can work at all.</p>
+<p>The argument draws on two bodies of research that rarely meet: studies of how criminal networks survive police pressure, and studies of corruption. The main contribution is to bring them together and to place the audit inside the society rather than treating enforcement as an external force.</p>
+<p>The framework is implemented in <a class="model-link" href="model.html" title="Run the model in your browser">NetLogo</a>. The user chooses whom to remove, how many officials to target, and whether to act in one wave or several. Other settings make patrons untouchable or set public trust high or low. A graph shows the network weakening and then, in some cases, recovering. Comparing the same kingpin campaign under high and low trust makes the study’s central argument visible.</p>
+</main>
+  <footer class="page-footer">Artem Serdyuk · National University of Kyiv-Mohyla Academy · August 2026</footer>
+  <script>
+  (function () {
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('.narration'));
+    var players = [];
+    blocks.forEach(function (block) {
+      var audio = block.querySelector('audio');
+      var button = block.querySelector('.narration-btn');
+      if (!audio || !button) { return; }
+      var label = button.querySelector('.narration-btn-label');
+      var seek = block.querySelector('.narration-seek');
+      var clock = block.querySelector('.narration-time');
+      var scrubbing = false;
+      players.push(audio);
+
+      function stamp(value) {
+        if (!isFinite(value) || value < 0) { return '\u2013:\u2013\u2013'; }
+        var minutes = Math.floor(value / 60);
+        var seconds = Math.floor(value % 60);
+        return minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+      }
+      function paint() {
+        if (clock) { clock.textContent = stamp(audio.currentTime) + ' / ' + stamp(audio.duration); }
+        if (seek && !scrubbing && isFinite(audio.duration)) {
+          seek.max = audio.duration;
+          seek.value = audio.currentTime;
+        }
+      }
+      function state(playing) {
+        button.classList.toggle('is-playing', playing);
+        button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        if (label) {
+          label.textContent = playing
+            ? button.getAttribute('data-label-pause')
+            : button.getAttribute('data-label-play');
+        }
+      }
+      button.addEventListener('click', function () {
+        if (audio.paused) {
+          players.forEach(function (other) { if (other !== audio) { other.pause(); } });
+          var started = audio.play();
+          if (started && started.catch) { started.catch(function () { state(false); }); }
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener('play', function () { state(true); });
+      audio.addEventListener('pause', function () { state(false); });
+      audio.addEventListener('ended', function () { state(false); audio.currentTime = 0; paint(); });
+      audio.addEventListener('loadedmetadata', paint);
+      audio.addEventListener('timeupdate', paint);
+      if (seek) {
+        seek.addEventListener('input', function () {
+          scrubbing = true;
+          if (clock) { clock.textContent = stamp(Number(seek.value)) + ' / ' + stamp(audio.duration); }
+        });
+        seek.addEventListener('change', function () {
+          scrubbing = false;
+          audio.currentTime = Number(seek.value);
+        });
+      }
+      paint();
+    });
+  })();
+  </script>
+</body>
+</html>
