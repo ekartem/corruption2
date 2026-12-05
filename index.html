@@ -13,15 +13,21 @@ body { min-height:100vh; min-height:100svh; margin:0; display:grid; place-items:
 .landing-card { width:min(100%,800px); padding:clamp(38px,7vw,72px) clamp(26px,8vw,78px); text-align:center; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
 .eyebrow { margin:0 0 16px; color:var(--muted); font-size:.74rem; font-weight:800; line-height:1.45; letter-spacing:.15em; text-transform:uppercase; }
 h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.15rem,6vw,4rem); font-weight:500; line-height:1.04; letter-spacing:-.035em; text-wrap:balance; }
-.lang-switch { display:flex; width:max-content; gap:3px; margin:0 0 18px auto; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.top-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 20px; }
+.back-link { color:var(--accent-dark); font-weight:700; text-decoration:none; }
+.back-link:hover { text-decoration:underline; }
+.back-link:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.lang-switch { display:flex; width:max-content; gap:3px; margin:0; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
 .lang-opt { display:inline-flex; min-width:56px; min-height:29px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent-dark); text-decoration:none; border-radius:999px; font-size:.78rem; font-weight:800; line-height:1.1; letter-spacing:.08em; text-transform:uppercase; }
 .lang-opt:hover { background:var(--accent-soft); }
 .lang-opt[aria-current] { color:#fff; background:var(--accent); }
 .lang-opt:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
 .landing-intro { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:start; margin:30px 0 0; text-align:left; }
-.landing-abstract { margin:0; font-size:.95rem; line-height:1.58; }
+.landing-abstract { font-size:1rem; line-height:1.58; }
+.landing-abstract p { margin:0; }
+.landing-abstract p + p { margin-top:14px; }
 .landing-thumb { display:block; width:170px; height:auto; margin:4px 0 0; padding:6px; background:#fff; border:1px solid var(--line); border-radius:10px; }
-@media (max-width:560px) { .lang-switch{margin:0 auto 18px} .landing-intro{grid-template-columns:1fr; gap:14px} .landing-thumb{grid-row:1; width:150px; margin:0 auto} }
+@media (max-width:560px) { .landing-intro{grid-template-columns:1fr; gap:14px} .landing-thumb{grid-row:1; width:150px; margin:0 auto} }
 .subtitle { max-width:600px; margin:17px auto 0; color:var(--muted); font-size:1rem; line-height:1.5; }
 .doc-byline { display:grid; gap:2px; max-width:520px; margin:22px auto 0; color:var(--muted); font-size:.82rem; line-height:1.45; }
 .doc-byline .byline-name { font-weight:700; }
@@ -50,7 +56,9 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 .narration-time { color:var(--accent-dark); font-size:.75rem; font-weight:700; font-variant-numeric:tabular-nums; }
 .narration audio { display:none; }
 @media (max-width:560px) { body{padding:24px 16px}.landing-card{padding:40px 22px;border-radius:16px}.document-group{grid-template-columns:1fr}.resource-link{width:100%}.narration-btn{flex:1 1 100%;justify-content:center} }
-@media (min-width:561px) { html{font-size:112.5%} .landing-card{width:min(100%,880px)} h1{font-size:clamp(2.15rem,5.4vw,3.6rem)} .eyebrow{font-size:.78rem} .doc-byline{font-size:.88rem} .doc-byline .byline-copy{font-size:.82rem} .language-label{font-size:.76rem} .narration-btn{font-size:.84rem} .narration-time{font-size:.8rem} }
+.eyebrow{font-size:.8rem} .doc-byline{font-size:.92rem} .doc-byline .byline-copy{font-size:.86rem} .back-link{font-size:.92rem} .lang-opt{font-size:.8rem} .narration-btn{font-size:.86rem} .narration-time{font-size:.82rem}
+@media (min-width:561px) { html{font-size:125%} .landing-card{width:min(100%,1000px)} h1{font-size:clamp(2.1rem,4.8vw,3.1rem)} }
+@media (max-width:560px) { html{font-size:106.25%} }
 .document-group { align-items:start; }
 .document-link { min-height:64px; }
 .document-link .document-title { margin-top:0; }
@@ -60,9 +68,12 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 </head>
 <body>
   <main class="landing-card" aria-labelledby="page-title">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <a class="lang-opt" href="index.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
-      <a class="lang-opt" href="index_ua.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+    <div class="top-bar">
+      <a class="back-link" href="https://ekartem.github.io/site/">← Main page</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-opt" href="index.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+        <a class="lang-opt" href="index_ua.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+      </div>
     </div>
     <p class="eyebrow">Research program · Patronage Dark Network</p>
     <h1 id="page-title">Corrupt-network resilience</h1>
@@ -72,7 +83,10 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
       <span class="byline-copy">August 2026 · © 2026 Artem Serdyuk. All rights reserved.</span>
     </p>
     <div class="landing-intro">
-      <p class="landing-abstract">A research program with an agent-based model of a patron–client corruption network in a small closed society. We try to break the network in different ways: four strategies for choosing whom to remove, one wave of arrests or several, high or low public trust. The initial result is sobering: with unrestricted hiring, and if arrests do not increase caution, removing officials alone cannot destroy the network, no matter how large the campaign. The network breaks only when its environment turns against it: either excessive caution drives it into paralysis, or a high-trust public keeps the audit effective.</p>
+      <div class="landing-abstract">
+        <p>A research program with an agent-based model of a patron–client corruption network in a small closed society. We try to break the network in different ways: four strategies for choosing whom to remove, one wave of arrests or several, high or low public trust.</p>
+        <p><strong>Main conclusions:</strong> the initial result is sobering. With unrestricted hiring, and if arrests do not increase caution, removing officials alone cannot destroy the network, no matter how large the campaign. The network breaks only when its environment turns against it: either excessive caution drives it into paralysis, or a high-trust public keeps the audit effective.</p>
+      </div>
       <img class="landing-thumb" src="thumb.svg" alt="Schematic: a patron-client pyramid; one member is removed and the clients left behind attach to others">
     </div>
     <nav class="resource-links" aria-label="Model and documents">
