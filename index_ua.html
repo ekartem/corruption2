@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Чому арешти корумпованих посадовців не руйнують мережу, до якої вони належать.">
+  <title>Стійкість корупційних мереж</title>
+  <style>
+:root { color-scheme: light; --canvas:#e8eff3; --paper:#fffdfa; --ink:#263641; --muted:#667784; --accent:#2f7180; --accent-dark:#1f4d59; --accent-soft:#dcecef; --line:#c7d6dc; --link:#9a4f38; --focus:#b85e43; --shadow:0 20px 54px rgba(32,72,84,.14); }
+* { box-sizing:border-box; }
+html { min-width:320px; background:var(--canvas); }
+body { min-height:100vh; min-height:100svh; margin:0; display:grid; place-items:center; padding:48px 24px; color:var(--ink); background:radial-gradient(circle at 12% 9%,rgba(255,255,255,.92),transparent 30rem),radial-gradient(circle at 88% 27%,rgba(174,207,215,.28),transparent 26rem),var(--canvas); font-family:Aptos,Calibri,"Segoe UI",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+.landing-card { width:min(100%,800px); padding:clamp(38px,7vw,72px) clamp(26px,8vw,78px); text-align:center; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
+.eyebrow { margin:0 0 16px; color:var(--muted); font-size:.74rem; font-weight:800; line-height:1.45; letter-spacing:.15em; text-transform:uppercase; }
+h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.15rem,6vw,4rem); font-weight:500; line-height:1.04; letter-spacing:-.035em; text-wrap:balance; }
+.lang-switch { display:flex; width:max-content; gap:3px; margin:0 0 18px auto; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.lang-opt { display:inline-flex; min-width:56px; min-height:29px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent-dark); text-decoration:none; border-radius:999px; font-size:.78rem; font-weight:800; line-height:1.1; letter-spacing:.08em; text-transform:uppercase; }
+.lang-opt:hover { background:var(--accent-soft); }
+.lang-opt[aria-current] { color:#fff; background:var(--accent); }
+.lang-opt:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.landing-intro { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:start; margin:30px 0 0; text-align:left; }
+.landing-abstract { margin:0; font-size:.95rem; line-height:1.58; }
+.landing-thumb { display:block; width:170px; height:auto; margin:4px 0 0; padding:6px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+@media (max-width:560px) { .lang-switch{margin:0 auto 18px} .landing-intro{grid-template-columns:1fr; gap:14px} .landing-thumb{grid-row:1; width:150px; margin:0 auto} }
+.subtitle { max-width:600px; margin:17px auto 0; color:var(--muted); font-size:1rem; line-height:1.5; }
+.doc-byline { display:grid; gap:2px; max-width:520px; margin:22px auto 0; color:var(--muted); font-size:.82rem; line-height:1.45; }
+.doc-byline .byline-name { font-weight:700; }
+.doc-byline .byline-copy { margin-top:3px; font-size:.75rem; }
+.doc-byline a { color:var(--link); }
+.resource-links { display:grid; justify-items:center; gap:20px; margin-top:clamp(30px,4.5vw,42px); }
+.document-groups { display:grid; width:100%; gap:13px; }
+.document-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:9px; background:#edf4f6; border:1px solid var(--line); border-radius:15px; }
+.document-stack { display:grid; align-content:start; gap:8px; }
+.document-link { display:grid; min-height:88px; align-content:center; padding:14px 16px; color:var(--accent-dark); text-align:left; text-decoration:none; background:#fff; border:1px solid transparent; border-radius:11px; transition:transform 160ms ease,border-color 160ms ease,background 160ms ease,box-shadow 160ms ease; }
+.language-label { justify-self:start; padding:3px 11px; color:var(--accent-dark); background:var(--accent-soft); border-radius:999px; font-size:.68rem; font-weight:800; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; }
+.document-title { margin-top:9px; color:var(--ink); font-family:Georgia,"Times New Roman",serif; font-size:1.05rem; line-height:1.22; }
+.resource-link { display:inline-flex; min-height:47px; align-items:center; justify-content:center; padding:12px 21px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:999px; font-size:.92rem; font-weight:800; line-height:1.2; text-decoration:none; transition:transform 160ms ease,background 160ms ease,box-shadow 160ms ease; }
+.resource-link:hover,.document-link:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(31,77,89,.15); }
+.document-link:hover { background:#f6fbfb; border-color:#aac4ca; }
+.resource-link:hover { background:var(--accent-dark); }
+.resource-link:focus-visible,.document-link:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.narration { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:0 4px 2px; }
+.narration-btn { display:inline-flex; align-items:center; gap:8px; min-height:35px; padding:0 15px 0 12px; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:999px; font-family:inherit; font-size:.78rem; font-weight:800; line-height:1.2; cursor:pointer; transition:background 150ms ease,transform 150ms ease,box-shadow 150ms ease; }
+.narration-btn:hover { background:var(--accent-dark); transform:translateY(-1px); box-shadow:0 8px 18px rgba(31,77,89,.18); }
+.narration-btn:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.narration-btn svg { flex:none; width:14px; height:14px; fill:currentColor; }
+.narration-btn .icon-pause { display:none; }
+.narration-btn.is-playing .icon-play { display:none; }
+.narration-btn.is-playing .icon-pause { display:inline; }
+.narration-time { color:var(--accent-dark); font-size:.75rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.narration audio { display:none; }
+@media (max-width:560px) { body{padding:24px 16px}.landing-card{padding:40px 22px;border-radius:16px}.document-group{grid-template-columns:1fr}.resource-link{width:100%}.narration-btn{flex:1 1 100%;justify-content:center} }
+@media (min-width:561px) { html{font-size:112.5%} .landing-card{width:min(100%,880px)} h1{font-size:clamp(2.15rem,5.4vw,3.6rem)} .eyebrow{font-size:.78rem} .doc-byline{font-size:.88rem} .doc-byline .byline-copy{font-size:.82rem} .language-label{font-size:.76rem} .narration-btn{font-size:.84rem} .narration-time{font-size:.8rem} }
+.document-group { align-items:start; }
+.document-link { min-height:64px; }
+.document-link .document-title { margin-top:0; }
+@media (min-width:561px) { .document-group.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (prefers-reduced-motion:reduce) { .resource-link,.document-link,.narration-btn{transition:none}.resource-link:hover,.document-link:hover,.narration-btn:hover{transform:none} }
+  </style>
+</head>
+<body>
+  <main class="landing-card" aria-labelledby="page-title">
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="index.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="index_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+    <p class="eyebrow">Дослідницька програма · Патронажна темна мережа</p>
+    <h1 id="page-title">Стійкість корупційних мереж</h1>
+    <p class="doc-byline">
+      <span class="byline-name">Артем Сердюк</span>
+      <span class="byline-affil">Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
+      <span class="byline-copy">Серпень 2026 року · © 2026 Артем Сердюк. Усі права застережено.</span>
+    </p>
+    <div class="landing-intro">
+      <p class="landing-abstract">Дослідницька програма з агентною моделлю патронажної корупційної мережі в невеликому замкненому суспільстві. Ми пробуємо зруйнувати мережу різними способами: чотири стратегії вибору цілей, одна хвиля арештів або кілька, висока або низька суспільна довіра. Початковий результат невтішний: за необмеженого найму, якщо арешти не підвищують обережність, саме лише усунення посадовців не руйнує мережу, хоч би якою масштабною була кампанія. Мережа руйнується лише тоді, коли середовище обертається проти неї: або надмірна обережність доводить її до паралічу, або висока суспільна довіра підтримує дієвість аудиту.</p>
+      <img class="landing-thumb" src="thumb.svg" alt="Схема: патрон-клієнтська піраміда; одного учасника вилучено, а його клієнти приєднуються до інших">
+    </div>
+    <nav class="resource-links" aria-label="Модель і документи">
+      <a class="resource-link" href="model.html">Запустити модель</a>
+      <div class="document-groups">
+        <div class="document-group cols-3" role="group" aria-label="Документи">
+          <div class="document-stack">
+            <a class="document-link" href="darknet_simple_ua.html"><span class="document-title">Версія простою мовою</span></a>
+            <div class="narration">
+            <button class="narration-btn" type="button" lang="uk" aria-pressed="false" data-label-play="Слухати" data-label-pause="Зупинити"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path class="icon-play" d="M2.6 1 12 7l-9.4 6z"/><path class="icon-pause" d="M2.6 1.3h3.1v11.4H2.6zm5.7 0h3.1v11.4H8.3z"/></svg><span class="narration-btn-label">Слухати</span></button>
+            <span class="narration-time">0:00 / –:––</span>
+            <audio class="narration-audio" preload="metadata" src="darknet_ua.mp3"></audio>
+            </div>
+          </div>
+          <a class="document-link" href="darknet-research-proposal_ua.html"><span class="document-title">Дослідницька пропозиція</span></a>
+          <a class="document-link" href="darknet-model-description_ua.html"><span class="document-title">Опис моделі</span></a>
+        </div>
+      </div>
+    </nav>
+  </main>
+  <script>
+  (function () {
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('.narration'));
+    var players = [];
+    blocks.forEach(function (block) {
+      var audio = block.querySelector('audio');
+      var button = block.querySelector('.narration-btn');
+      if (!audio || !button) { return; }
+      var label = button.querySelector('.narration-btn-label');
+      var seek = block.querySelector('.narration-seek');
+      var clock = block.querySelector('.narration-time');
+      var scrubbing = false;
+      players.push(audio);
+
+      function stamp(value) {
+        if (!isFinite(value) || value < 0) { return '–:––'; }
+        var minutes = Math.floor(value / 60);
+        var seconds = Math.floor(value % 60);
+        return minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+      }
+      function paint() {
+        if (clock) { clock.textContent = stamp(audio.currentTime) + ' / ' + stamp(audio.duration); }
+        if (seek && !scrubbing && isFinite(audio.duration)) {
+          seek.max = audio.duration;
+          seek.value = audio.currentTime;
+        }
+      }
+      function state(playing) {
+        button.classList.toggle('is-playing', playing);
+        button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        if (label) {
+          label.textContent = playing
+            ? button.getAttribute('data-label-pause')
+            : button.getAttribute('data-label-play');
+        }
+      }
+      button.addEventListener('click', function () {
+        if (audio.paused) {
+          players.forEach(function (other) { if (other !== audio) { other.pause(); } });
+          var started = audio.play();
+          if (started && started.catch) { started.catch(function () { state(false); }); }
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener('play', function () { state(true); });
+      audio.addEventListener('pause', function () { state(false); });
+      audio.addEventListener('ended', function () { state(false); audio.currentTime = 0; paint(); });
+      audio.addEventListener('loadedmetadata', paint);
+      audio.addEventListener('timeupdate', paint);
+      if (seek) {
+        seek.addEventListener('input', function () {
+          scrubbing = true;
+          if (clock) { clock.textContent = stamp(Number(seek.value)) + ' / ' + stamp(audio.duration); }
+        });
+        seek.addEventListener('change', function () {
+          scrubbing = false;
+          audio.currentTime = Number(seek.value);
+        });
+      }
+      paint();
+    });
+  })();
+  </script>
+</body>
+</html>
