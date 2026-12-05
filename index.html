@@ -13,6 +13,7 @@ body { min-height:100vh; min-height:100svh; margin:0; display:grid; place-items:
 .landing-card { width:min(100%,800px); padding:clamp(38px,7vw,72px) clamp(26px,8vw,78px); text-align:center; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
 .eyebrow { margin:0 0 16px; color:var(--muted); font-size:.74rem; font-weight:800; line-height:1.45; letter-spacing:.15em; text-transform:uppercase; }
 h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.15rem,6vw,4rem); font-weight:500; line-height:1.04; letter-spacing:-.035em; text-wrap:balance; }
+.landing-thumb { display:block; width:min(100%,380px); height:auto; margin:28px auto 0; padding:10px; background:#fff; border:1px solid var(--line); border-radius:12px; }
 .subtitle { max-width:600px; margin:17px auto 0; color:var(--muted); font-size:1rem; line-height:1.5; }
 .doc-byline { display:grid; gap:2px; max-width:520px; margin:22px auto 0; color:var(--muted); font-size:.82rem; line-height:1.45; }
 .doc-byline .byline-name { font-weight:700; }
@@ -54,6 +55,7 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
       <span class="byline-affil">Zhytomyr Polytechnic State University · National University of Kyiv-Mohyla Academy ·<a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
       <span class="byline-copy">August 2026 · © 2026 Artem Serdyuk. All rights reserved.</span>
     </p>
+    <img class="landing-thumb" src="thumb.svg" alt="Schematic: a patron-client pyramid; one member is removed and the clients left behind attach to others">
     <nav class="resource-links" aria-label="Research and model resources in English and Ukrainian">
       <a class="resource-link" href="model.html">Run the model</a>
       <div class="document-groups">
